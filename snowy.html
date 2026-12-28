@@ -72,7 +72,31 @@
         <p>Made with love, friendship, and a little magic.</p>
         <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
     </footer>
+<!-- SNOWY'S MOUSE-FOLLOWING CAT -->
+<div id="snowy-cat">🐈</div>
 
+<style>
+    #snowy-cat {
+        position: fixed;
+        top: 0;
+        left: 0;
+        font-size: 32px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: left 0.12s ease-out, top 0.12s ease-out;
+        filter: drop-shadow(0 0 5px rgba(198, 164, 92, 0.5));
+    }
+</style>
+
+<script>
+    const snowyCat = document.getElementById("snowy-cat");
+
+    document.addEventListener("mousemove", (event) => {
+        snowyCat.style.left = event.clientX + "px";
+        snowyCat.style.top = event.clientY + "px";
+    });
+</script>
     <script src="script.js"></script>
 
 </body>
