@@ -5,8 +5,148 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Power | The Gilded Family</title>
-    <meta name="description" content="Meet Power, a member of The Gilded Family.">
+    <meta name="description" content="Meet Power, the pink-loving mechanic of The Gilded Family.">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background:
+                radial-gradient(ellipse at top, rgba(255, 20, 147, 0.18), transparent 55%),
+                linear-gradient(135deg, #160b15, #24101f 55%, #100d13);
+        }
+
+        .profile {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-portrait img {
+            border: 4px solid #ff69b4;
+            box-shadow:
+                0 0 15px rgba(255, 20, 147, 0.7),
+                0 0 35px rgba(255, 105, 180, 0.35);
+        }
+
+        .section-label {
+            color: #ff8acb;
+            letter-spacing: 4px;
+        }
+
+        .profile h1 {
+            color: #ff69b4;
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.6);
+        }
+
+        .profile-subtitle {
+            color: #f5b8dc;
+        }
+
+        .profile-content {
+            background: rgba(20, 12, 21, 0.88);
+            border: 1px solid rgba(255, 105, 180, 0.45);
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255, 20, 147, 0.12);
+        }
+
+        .profile-content h2 {
+            color: #ff83c5;
+            border-bottom: 1px solid rgba(255, 105, 180, 0.35);
+            padding-bottom: 8px;
+        }
+
+        .profile-content p {
+            color: #f4e5ef;
+        }
+
+        .profile-links a,
+        .main-button {
+            background: linear-gradient(135deg, #ff1493, #c21875);
+            color: white;
+            border: 1px solid #ff9bd2;
+            box-shadow: 0 0 12px rgba(255, 20, 147, 0.25);
+            transition: 0.3s ease;
+        }
+
+        .profile-links a:hover,
+        .main-button:hover {
+            background: linear-gradient(135deg, #ff69b4, #e6007e);
+            box-shadow: 0 0 22px rgba(255, 20, 147, 0.65);
+            transform: translateY(-3px);
+        }
+
+        .garage-banner {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 22px;
+            border: 1px solid rgba(255, 105, 180, 0.5);
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.15), rgba(15, 15, 20, 0.85));
+            text-align: center;
+            color: #ffb6dc;
+            letter-spacing: 3px;
+            font-size: 14px;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.12);
+        }
+
+        .garage-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin: 20px auto;
+            font-size: 30px;
+        }
+
+        .garage-icons span {
+            filter: drop-shadow(0 0 7px rgba(255, 105, 180, 0.6));
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 105, 180, 0.35);
+        }
+
+        #power-wrench {
+            position: fixed;
+            top: 0;
+            left: 0;
+            font-size: 34px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            transition: left 0.12s ease-out, top 0.12s ease-out;
+            filter: drop-shadow(0 0 7px rgba(255, 105, 180, 0.9));
+        }
+
+        .garage-glow {
+            position: fixed;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ff69b4;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 0 12px #ff1493;
+            animation: glowFloat 4s ease-out forwards;
+        }
+
+        @keyframes glowFloat {
+            from {
+                opacity: 0.9;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-65px) scale(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .garage-banner {
+                letter-spacing: 1px;
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -35,10 +175,23 @@
             <h1>Power</h1>
 
             <p class="profile-subtitle">
-                A valued part of our family.
+                Pink paint, horsepower, and a wrench in hand.
             </p>
 
+            <div class="garage-banner">
+                ✦ WELCOME TO POWER'S GARAGE ✦
+                <div class="garage-icons">
+                    <span>🏎️</span>
+                    <span>🔧</span>
+                    <span>🎣</span>
+                    <span>🍳</span>
+                    <span>🛠️</span>
+                </div>
+                BUILT WITH HORSEPOWER & A LITTLE PINK ATTITUDE
+            </div>
+
             <div class="profile-content">
+
                 <h2>About Power</h2>
 
                 <p>
@@ -49,8 +202,31 @@
                 <h2>Personality & Interests</h2>
 
                 <p>
-                    Power's personality, hobbies, and interests
-                    will be added here soon.
+                    Give Power a car to work on, a fishing rod, or a kitchen
+                    to cook in, and he's right at home. He loves all things
+                    pink, enjoys getting his hands dirty with engines, and
+                    never turns down a chance to work on a car. Whether
+                    he's out fishing, making something delicious, or
+                    figuring out what's under the hood, there's always
+                    something keeping him busy.
+                </p>
+
+                <h2>Inside the Garage</h2>
+
+                <p>
+                    🏎️ Cars & Engines — Always ready to turn a wrench.
+                </p>
+
+                <p>
+                    🎣 Fishing — A little peace, quiet, and time by the water.
+                </p>
+
+                <p>
+                    🍳 Cooking — Making something good in the kitchen.
+                </p>
+
+                <p>
+                    💗 Pink — Because a garage can absolutely have style.
                 </p>
 
                 <h2>Find Power</h2>
@@ -60,6 +236,7 @@
                     <a href="#" target="_blank" rel="noopener noreferrer">Discord</a>
                     <a href="#" target="_blank" rel="noopener noreferrer">Other Links</a>
                 </div>
+
             </div>
 
             <a href="family.html" class="main-button">← Back to the Family</a>
@@ -73,7 +250,34 @@
         <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
     </footer>
 
+    <!-- POWER'S MOUSE-FOLLOWING WRENCH -->
+    <div id="power-wrench">🔧</div>
+
     <script src="script.js"></script>
+
+    <script>
+        const powerWrench = document.getElementById("power-wrench");
+
+        document.addEventListener("mousemove", (event) => {
+            powerWrench.style.left = event.clientX + "px";
+            powerWrench.style.top = event.clientY + "px";
+        });
+
+        // Little pink garage sparkles
+        setInterval(() => {
+            const sparkle = document.createElement("div");
+            sparkle.className = "garage-glow";
+            sparkle.style.left = Math.random() * window.innerWidth + "px";
+            sparkle.style.top = Math.random() * window.innerHeight + "px";
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 4000);
+        }, 900);
+    </script>
 
 </body>
 </html>
+```
