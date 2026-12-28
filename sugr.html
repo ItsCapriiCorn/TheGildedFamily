@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sugar | The Gilded Family</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --sugar-pink: #ff69b4;
+            --sugar-purple: #9b59d0;
+            --sugar-lavender: #d8b4f8;
+            --sugar-green: #8cff91;
+            --sugar-white: #fff5ff;
+            --sugar-dark: #160d24;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at top left, rgba(155, 89, 208, 0.25), transparent 45%),
+                radial-gradient(ellipse at bottom right, rgba(255, 105, 180, 0.18), transparent 45%),
+                var(--sugar-dark);
+            color: var(--sugar-white);
+        }
+
+        .sugar-profile {
+            min-height: 100vh;
+            padding: 75px 20px 100px;
+        }
+
+        .sugar-container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .sugar-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .sugar-heading .stars {
+            color: var(--sugar-pink);
+            font-size: 25px;
+            letter-spacing: 12px;
+            text-shadow: 0 0 15px var(--sugar-pink);
+        }
+
+        .sugar-heading h1 {
+            color: var(--sugar-white);
+            font-size: clamp(42px, 7vw, 65px);
+            margin: 12px 0 5px;
+            text-shadow:
+                0 0 12px var(--sugar-purple),
+                0 0 25px rgba(255, 105, 180, 0.5);
+        }
+
+        .sugar-heading h1 span {
+            color: var(--sugar-pink);
+        }
+
+        .sugar-heading p {
+            color: var(--sugar-lavender);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .sugar-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.4fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .sugar-portrait-card,
+        .sugar-about-card,
+        .sugar-details-card {
+            background: linear-gradient(
+                145deg,
+                rgba(75, 39, 99, 0.75),
+                rgba(24, 14, 37, 0.96)
+            );
+            border: 1px solid rgba(216, 180, 248, 0.35);
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(155, 89, 208, 0.12);
+        }
+
+        .sugar-portrait-card {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .sugar-portrait {
+            width: 100%;
+            max-width: 310px;
+            aspect-ratio: 1;
+            margin: auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--sugar-pink);
+            box-shadow:
+                0 0 15px rgba(255, 105, 180, 0.6),
+                0 0 35px rgba(155, 89, 208, 0.45);
+        }
+
+        .sugar-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sugar-portrait-card h2 {
+            color: var(--sugar-pink);
+            margin: 22px 0 5px;
+            font-size: 25px;
+        }
+
+        .sugar-portrait-card .nickname {
+            color: var(--sugar-lavender);
+            font-size: 14px;
+        }
+
+        .sugar-tag {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 8px 16px;
+            border: 1px solid var(--sugar-green);
+            border-radius: 30px;
+            color: var(--sugar-green);
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .sugar-about-card {
+            padding: 35px;
+        }
+
+        .sugar-about-card h2,
+        .sugar-details-card h2 {
+            color: var(--sugar-pink);
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .sugar-about-card p {
+            color: #eadcf2;
+            line-height: 1.9;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .sugar-divider {
+            height: 1px;
+            margin: 25px 0;
+            background: linear-gradient(
+                to right,
+                transparent,
+                var(--sugar-pink),
+                var(--sugar-purple),
+                transparent
+            );
+        }
+
+        .sugar-details-card {
+            margin-top: 30px;
+            padding: 30px;
+        }
+
+        .sugar-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .sugar-detail {
+            padding: 17px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(216, 180, 248, 0.18);
+            border-radius: 9px;
+        }
+
+        .sugar-detail strong {
+            display: block;
+            color: var(--sugar-green);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .sugar-detail span {
+            color: var(--sugar-white);
+            font-size: 14px;
+        }
+
+        .sugar-signature {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--sugar-lavender);
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        .sugar-signature span {
+            color: var(--sugar-pink);
+        }
+
+        .sugar-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 11px 24px;
+            border: 1px solid var(--sugar-pink);
+            border-radius: 5px;
+            color: var(--sugar-white);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .sugar-back:hover {
+            background: var(--sugar-pink);
+            color: var(--sugar-dark);
+            box-shadow: 0 0 18px var(--sugar-pink);
+        }
+
+        .sugar-star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            color: var(--sugar-pink);
+            animation: starFloat 4s linear forwards;
+            text-shadow: 0 0 10px var(--sugar-purple);
+        }
+
+        @keyframes starFloat {
+            from {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg) scale(0.5);
+            }
+            20% {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-90px) rotate(90deg) scale(1.3);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sugar-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sugar-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sugar-about-card {
+                padding: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">✦ The Gilded Family</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="family.html">Meet the Family</a></li>
+                <li><a href="community.html">Community Hall</a></li>
+                <li><a href="events.html">Events</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main class="sugar-profile">
+
+        <div class="sugar-container">
+
+            <div class="sugar-heading">
+                <div class="stars">✦ ✧ ★ ✧ ✦</div>
+
+                <h1>Stardust <span>Lupulus</span></h1>
+
+                <p>A little sugar, a little stardust</p>
+            </div>
+
+
+            <div class="sugar-layout">
+
+                <!-- PORTRAIT -->
+                <div class="sugar-portrait-card">
+
+                    <div class="sugar-portrait">
+                        <img src="images/sugr.png" alt="Stardust Lupulus">
+                    </div>
+
+                    <h2>Sugar</h2>
+
+                    <p class="nickname">Known to the family as Sugr</p>
+
+                    <div class="sugar-tag">
+                        ✦ GILDED FAMILY MEMBER ✦
+                    </div>
+
+                </div>
+
+
+                <!-- ABOUT ME -->
+                <section class="sugar-about-card">
+
+                    <h2>✧ About Me ✧</h2>
+
+                    <p>
+                        Hey there! I'm Stardust Lupulus, though most people
+                        know me as Sugar. I'm a former human turned
+                        shapeshifter, and a plural being. My identity is
+                        a little outside the ordinary, and that's part
+                        of what makes me who I am.
+                    </p>
+
+                    <p>
+                        My look is a mix of cozy, colorful, and a little
+                        nostalgic. I have a short layered wolfcut, with
+                        natural auburn-brown hair blending into hot pink
+                        and deep purple. Add a few 90s star clips, bright
+                        green eyes, and a warm smile, and that's me!
+                    </p>
+
+                    <p>
+                        My husky side comes with fluffy white ears and
+                        a tail, while my dark purple collar carries a
+                        little silver hexagonal tag engraved with EMMI.
+                        I also have a soft spot for my closed white
+                        flip phone and its glossy pink balloon-dog charm.
+                    </p>
+
+                    <p>
+                        I'm one of the many personalities that make
+                        The Gilded Family special. There's always room
+                        for a little more color, a little more stardust,
+                        and a little more individuality.
+                    </p>
+
+                    <div class="sugar-divider"></div>
+
+                    <h2>✧ A Little About Sugar ✧</h2>
+
+                    <p>
+                        Former human turned shapeshifter. Plural being.
+                        Husky features, colorful hair, starry accessories,
+                        and a style that's entirely my own.
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <!-- CHARACTER DETAILS -->
+            <section class="sugar-details-card">
+
+                <h2>✦ Character Details ✦</h2>
+
+                <div class="sugar-details-grid">
+
+                    <div class="sugar-detail">
+                        <strong>Full Name</strong>
+                        <span>Stardust Lupulus</span>
+                    </div>
+
+                    <div class="sugar-detail">
+                        <strong>Nickname</strong>
+                        <span>Sugar</span>
+                    </div>
+
+                    <div class="sugar-detail">
+                        <strong>Species</strong>
+                        <span>Former Human Turned Shapeshifter</span>
+                    </div>
+
+                    <div class="sugar-detail">
+                        <strong>Identity</strong>
+                        <span>Plural Being</span>
+                    </div>
+
+                    <div class="sugar-detail">
+                        <strong>Hair</strong>
+                        <span>Auburn-brown, hot pink, and deep purple wolfcut</span>
+                    </div>
+
+                    <div class="sugar-detail">
+                        <strong>Eyes</strong>
+                        <span>Bright green</span>
+                    </div>
+
+                    <div class="sugar-detail">
+                        <strong>Husky Features</strong>
+                        <span>White husky ears and fluffy white tail</span>
+                    </div>
+
+                    <div class="sugar-detail">
+                        <strong>Signature Accessories</strong>
+                        <span>90s star clips, EMMI collar tag, pink balloon-dog charm</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="sugar-signature">
+                <span>✦</span> A LITTLE STAR IN THE GILDED FAMILY <span>✦</span>
+            </div>
+
+
+            <div style="text-align:center;">
+                <a href="family.html" class="sugar-back">
+                    ← Back to the Family
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>✦ The Gilded Family ✦</p>
+        <p>United by friendship. Bound by family.</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+    <script>
+        // FLOATING STARS
+        function createSugarStar() {
+            const star = document.createElement("div");
+
+            star.className = "sugar-star";
+            star.textContent = ["✦", "✧", "★", "♡"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = (Math.random() * 100) + "vh";
+            star.style.fontSize = (Math.random() * 12 + 10) + "px";
+
+            document.body.appendChild(star);
+
+            setTimeout(() => star.remove(), 4000);
+        }
+
+        setInterval(createSugarStar, 900);
+    </script>
+
+</body>
+</html>
