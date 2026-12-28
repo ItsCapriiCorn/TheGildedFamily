@@ -109,3 +109,24 @@ filterButtons.forEach(button => {
     });
 
 });
+// ========================================
+// MAGICAL MOUSE PARTICLE TRAIL
+// ========================================
+
+document.addEventListener("mousemove", function (event) {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "cursor-sparkle";
+    sparkle.textContent = "✦";
+
+    sparkle.style.left = event.clientX + "px";
+    sparkle.style.top = event.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 800);
+
+});
