@@ -8,216 +8,360 @@
 
     <title>The Gilded Family</title>
 
-    <meta name="description" content="Welcome to The Gilded Family, a place built on friendship, loyalty, and a legacy of our own.">
+    <meta name="description" content="Welcome to The Gilded Family — United by Friendship. Bound by Legacy.">
+
+    <!-- ELEGANT TYPOGRAPHY -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
     <style>
+
         /* =====================================
-           THE GILDED FAMILY - ROYAL HOMEPAGE
+           GILDED FAMILY DESIGN SYSTEM
         ===================================== */
 
         :root {
-            --royal-purple: #59347d;
-            --deep-purple: #241331;
-            --midnight: #100c16;
-            --antique-gold: #c6a45c;
-            --pale-gold: #f0dca8;
-            --silver: #c8cbd5;
-            --bright-silver: #eef0f5;
-            --soft-white: #f5f0e8;
-            --muted: #c3bdca;
+            --midnight-black: #090710;
+            --deep-void: #0e0a1a;
+            --royal-purple: #24113d;
+            --rich-purple: #36195b;
+            --antique-gold: #c5a059;
+            --pale-gold: #ead49b;
+            --silver: #d8dce3;
+            --muted-silver: #a7aebc;
+            --soft-ivory: #f6f3eb;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             background:
                 radial-gradient(
                     circle at 15% 15%,
-                    rgba(89, 52, 125, 0.2),
+                    rgba(89, 52, 125, 0.18),
                     transparent 38%
                 ),
-                radial-gradient(
-                    circle at 85% 80%,
-                    rgba(190, 195, 210, 0.08),
-                    transparent 35%
-                ),
-                linear-gradient(135deg, #100c16, #1b1028, #100c16);
-            color: var(--soft-white);
+                var(--midnight-black);
+            color: var(--soft-ivory);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.06em;
         }
 
         /* =====================================
-           GRAND ROYAL WELCOME
+           FLOATING PARTICLE CANVAS
+        ===================================== */
+
+        #gilded-particles {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* =====================================
+           NAVIGATION
+        ===================================== */
+
+        header {
+            position: static;
+            width: 100%;
+            background: transparent;
+            border-bottom: none;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--pale-gold);
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.12em;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--pale-gold);
+            text-shadow: 0 0 12px rgba(234, 212, 155, 0.45);
+        }
+
+        /* =====================================
+           GRAND WELCOME
         ===================================== */
 
         .hero {
+            position: relative;
             min-height: 88vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 80px 20px;
-            position: relative;
-            overflow: hidden;
+            padding: 70px 24px;
             background:
                 radial-gradient(
-                    ellipse at 50% 35%,
-                    rgba(89, 52, 125, 0.42),
-                    transparent 65%
-                ),
-                radial-gradient(
-                    ellipse at 50% 100%,
-                    rgba(198, 164, 92, 0.09),
-                    transparent 55%
+                    ellipse at 50% 42%,
+                    rgba(54, 25, 91, 0.55),
+                    rgba(20, 11, 38, 0.4) 48%,
+                    transparent 78%
                 ),
                 linear-gradient(
-                    145deg,
-                    #100c16,
-                    #241331 50%,
-                    #100c16
+                    180deg,
+                    #090710,
+                    #120a21 50%,
+                    #090710
                 );
-        }
-
-        .hero::before,
-        .hero::after {
-            position: absolute;
-            color: rgba(198, 164, 92, 0.65);
-            font-size: 35px;
-            animation: royalGlow 4s ease-in-out infinite alternate;
-            pointer-events: none;
-        }
-
-        .hero::before {
-            content: "✧";
-            top: 17%;
-            left: 13%;
-        }
-
-        .hero::after {
-            content: "✦";
-            bottom: 19%;
-            right: 13%;
-            animation-delay: 2s;
-        }
-
-        @keyframes royalGlow {
-            from {
-                opacity: 0.3;
-                transform: scale(0.8) rotate(-10deg);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1.2) rotate(10deg);
-            }
-        }
-
-        /* =====================================
-           WELCOME CONTENT
-        ===================================== */
-
-        .hero-content {
-            max-width: 950px;
-            width: 100%;
-            text-align: center;
-            padding: 50px 30px;
-            position: relative;
             z-index: 1;
         }
 
-        .hero-ornament {
-            color: var(--pale-gold);
-            font-size: 48px;
-            margin-bottom: 22px;
-            text-shadow:
-                0 0 15px rgba(198, 164, 92, 0.5),
-                0 0 35px rgba(198, 164, 92, 0.2);
+        .hero-frame {
+            position: relative;
+            max-width: 1060px;
+            width: 100%;
+            padding: 64px 48px;
+            text-align: center;
         }
 
-        .welcome-text {
-            color: var(--silver);
-            letter-spacing: 8px;
-            font-size: 13px;
-            margin-bottom: 22px;
+        /* ORNATE CORNERS */
+
+        .corner-filigree {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-color: var(--antique-gold);
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        .corner-tl {
+            top: 0;
+            left: 0;
+            border-top: 1px solid;
+            border-left: 1px solid;
+        }
+
+        .corner-tr {
+            top: 0;
+            right: 0;
+            border-top: 1px solid;
+            border-right: 1px solid;
+        }
+
+        .corner-bl {
+            bottom: 0;
+            left: 0;
+            border-bottom: 1px solid;
+            border-left: 1px solid;
+        }
+
+        .corner-br {
+            bottom: 0;
+            right: 0;
+            border-bottom: 1px solid;
+            border-right: 1px solid;
+        }
+
+        .corner-filigree::after {
+            content: "✧";
+            position: absolute;
+            color: var(--pale-gold);
+            font-size: 20px;
+        }
+
+        .corner-tl::after {
+            top: 8px;
+            left: 8px;
+        }
+
+        .corner-tr::after {
+            top: 8px;
+            right: 8px;
+        }
+
+        .corner-bl::after {
+            bottom: 8px;
+            left: 8px;
+        }
+
+        .corner-br::after {
+            bottom: 8px;
+            right: 8px;
+        }
+
+        /* ROYAL CREST */
+
+        .royal-crest {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--antique-gold);
+            outline: 1px solid rgba(216, 220, 227, 0.5);
+            outline-offset: 6px;
+            border-radius: 50%;
+            color: var(--pale-gold);
+            font-size: 55px;
+            text-shadow: 0 0 20px rgba(197, 160, 89, 0.5);
+            filter: drop-shadow(0 0 18px rgba(197, 160, 89, 0.3));
+            animation: crestFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes crestFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .welcome-eyebrow {
+            color: var(--antique-gold);
+            font-size: 12px;
+            letter-spacing: 0.35em;
             text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
         .hero h1 {
-            color: var(--bright-silver);
-            font-size: clamp(38px, 6vw, 72px);
-            line-height: 1.2;
-            margin-bottom: 25px;
-            text-shadow: 0 0 25px rgba(198, 164, 92, 0.18);
+            color: var(--soft-ivory);
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 400;
+            line-height: 1.3;
+            letter-spacing: 0.08em;
+            margin-bottom: 14px;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
         }
 
-        .hero h1 span {
-            color: var(--pale-gold);
+        .motto-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin: 14px auto 26px;
+            max-width: 580px;
+        }
+
+        .motto-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--antique-gold),
+                transparent
+            );
+        }
+
+        .motto-text {
+            font-family: 'Cormorant Garamond', serif;
             font-style: italic;
-        }
-
-        .hero-divider {
-            color: var(--antique-gold);
-            font-size: 30px;
-            margin: 25px auto;
+            font-size: clamp(22px, 3vw, 30px);
+            color: var(--silver);
         }
 
         .hero-description {
-            color: #d7d1df;
-            font-size: 18px;
-            line-height: 1.9;
-            max-width: 680px;
-            margin: 0 auto 35px;
-        }
-
-        .hero-bottom {
-            color: var(--silver);
-            font-size: 11px;
-            letter-spacing: 5px;
-            margin-top: 45px;
-            opacity: 0.85;
+            color: var(--muted-silver);
+            font-size: 16px;
+            line-height: 1.85;
+            max-width: 600px;
+            margin: 0 auto 38px;
         }
 
         /* =====================================
-           WELCOME BUTTONS
+           ROYAL BUTTONS
         ===================================== */
 
         .hero-buttons {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 18px;
-            margin: 35px auto;
+            gap: 20px;
         }
 
-        .hero-buttons a {
-            display: inline-block;
-            min-width: 205px;
-            padding: 15px 26px;
+        .gilded-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 215px;
+            padding: 15px 30px;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
             text-decoration: none;
+            color: var(--pale-gold);
+            background: rgba(9, 7, 16, 0.85);
             border: 1px solid var(--antique-gold);
-            border-radius: 3px;
-            transition: 0.3s ease;
-            letter-spacing: 1px;
+            transition: 0.35s ease;
         }
 
-        .hero-buttons .main-button {
+        .gilded-btn::before {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(216, 220, 227, 0.25);
+            pointer-events: none;
+        }
+
+        .gilded-btn:hover {
             background: linear-gradient(
                 135deg,
-                #68448c,
-                #39204f
+                var(--rich-purple),
+                rgba(197, 160, 89, 0.25)
             );
-            color: var(--bright-silver);
+            border-color: var(--pale-gold);
+            color: var(--soft-ivory);
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(197, 160, 89, 0.3);
         }
 
-        .hero-buttons .secondary-button {
-            background: rgba(200, 203, 213, 0.08);
-            color: var(--pale-gold);
+        .gilded-btn-silver {
+            color: var(--silver);
             border-color: var(--silver);
         }
 
-        .hero-buttons a:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 0 22px rgba(198, 164, 92, 0.4);
-            background: var(--antique-gold);
-            color: #17101e;
+        .gilded-btn-silver:hover {
+            box-shadow: 0 0 22px rgba(216, 220, 227, 0.25);
         }
 
         /* =====================================
@@ -225,143 +369,143 @@
         ===================================== */
 
         .home-intro {
-            padding: 90px 25px 75px;
+            position: relative;
+            z-index: 1;
+            padding: 85px 24px 65px;
             text-align: center;
-            max-width: 1000px;
-            margin: auto;
+            max-width: 860px;
+            margin: 0 auto;
         }
 
-        .section-ornament {
+        .ornament-divider {
             color: var(--antique-gold);
-            font-size: 27px;
+            font-size: 20px;
+            letter-spacing: 0.4em;
             margin-bottom: 18px;
-            text-shadow: 0 0 12px rgba(198, 164, 92, 0.3);
         }
 
         .home-intro h2 {
             color: var(--pale-gold);
-            font-size: clamp(28px, 4vw, 42px);
+            font-size: clamp(26px, 3.8vw, 36px);
+            font-weight: 400;
             margin-bottom: 22px;
         }
 
         .home-intro p {
-            color: var(--muted);
+            color: var(--muted-silver);
             font-size: 17px;
-            line-height: 2;
+            line-height: 1.95;
         }
 
         /* =====================================
-           FAMILY DESTINATIONS
+           ESTATE DESTINATION CARDS
         ===================================== */
 
         .home-destinations {
-            max-width: 1200px;
-            margin: auto;
-            padding: 35px 25px 100px;
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 30px 24px 110px;
         }
 
         .home-destinations h2 {
             text-align: center;
-            color: var(--pale-gold);
-            font-size: clamp(27px, 4vw, 40px);
-            margin-bottom: 15px;
+            color: var(--soft-ivory);
+            font-size: clamp(26px, 3.8vw, 36px);
+            font-weight: 400;
+            margin-bottom: 12px;
         }
 
         .destination-subtitle {
             text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 21px;
             color: var(--silver);
-            margin-bottom: 45px;
+            margin-bottom: 52px;
         }
 
         .destination-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            gap: 28px;
         }
 
         .destination-card {
             position: relative;
-            overflow: hidden;
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(89, 52, 125, 0.28),
-                    rgba(16, 12, 22, 0.85)
-                );
-            border: 1px solid rgba(198, 164, 92, 0.5);
-            border-radius: 6px;
-            padding: 40px 28px;
+            background: linear-gradient(
+                165deg,
+                rgba(36, 17, 61, 0.72),
+                rgba(12, 9, 22, 0.96)
+            );
+            border: 1px solid rgba(197, 160, 89, 0.55);
+            padding: 48px 32px 42px;
             text-align: center;
-            transition: 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.4s ease;
         }
 
         .destination-card::before {
-            content: "✧";
-            position: absolute;
-            top: 12px;
-            right: 17px;
-            color: rgba(240, 220, 168, 0.55);
-            font-size: 22px;
-        }
-
-        .destination-card::after {
             content: "";
             position: absolute;
-            bottom: 0;
-            left: 15%;
-            width: 70%;
-            height: 1px;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                var(--silver),
-                var(--antique-gold),
-                transparent
-            );
-            opacity: 0.5;
+            inset: 7px;
+            border: 1px solid rgba(216, 220, 227, 0.22);
+            pointer-events: none;
+            transition: 0.4s ease;
         }
 
         .destination-card:hover {
             transform: translateY(-8px);
             border-color: var(--pale-gold);
             box-shadow:
-                0 10px 35px rgba(0, 0, 0, 0.4),
-                0 0 20px rgba(89, 52, 125, 0.25);
+                0 18px 45px rgba(0, 0, 0, 0.65),
+                0 0 28px rgba(197, 160, 89, 0.22);
         }
 
-        .destination-icon {
-            font-size: 44px;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 9px rgba(198, 164, 92, 0.35));
+        .destination-card:hover::before {
+            border-color: rgba(197, 160, 89, 0.65);
+        }
+
+        .card-emblem {
+            font-size: 52px;
+            margin: 0 auto 24px;
+            color: var(--pale-gold);
+            filter: drop-shadow(0 0 12px rgba(197, 160, 89, 0.3));
         }
 
         .destination-card h3 {
-            color: var(--pale-gold);
-            font-size: 24px;
-            margin-bottom: 17px;
+            color: var(--soft-ivory);
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 16px;
         }
 
         .destination-card p {
-            color: var(--muted);
-            line-height: 1.9;
-            margin-bottom: 28px;
+            color: var(--muted-silver);
+            font-size: 15px;
+            line-height: 1.85;
+            margin-bottom: 30px;
         }
 
-        .destination-card a {
+        .card-link {
             display: inline-block;
-            color: var(--bright-silver);
-            background: rgba(89, 52, 125, 0.28);
-            border: 1px solid var(--silver);
-            padding: 11px 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--pale-gold);
             text-decoration: none;
-            border-radius: 3px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(197, 160, 89, 0.25);
             transition: 0.3s ease;
         }
 
-        .destination-card a:hover {
-            background: var(--antique-gold);
-            border-color: var(--antique-gold);
-            color: var(--deep-purple);
+        .card-link:hover {
+            color: var(--soft-ivory);
+            letter-spacing: 0.22em;
         }
 
         /* =====================================
@@ -369,57 +513,87 @@
         ===================================== */
 
         .family-motto {
+            position: relative;
+            z-index: 1;
             text-align: center;
-            padding: 70px 20px;
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(89, 52, 125, 0.22),
-                    rgba(16, 12, 22, 0.8),
-                    rgba(89, 52, 125, 0.22)
-                );
-            border-top: 1px solid rgba(198, 164, 92, 0.4);
-            border-bottom: 1px solid rgba(198, 164, 92, 0.4);
+            padding: 75px 24px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(36, 17, 61, 0.6),
+                rgba(9, 7, 16, 0.98) 75%
+            );
+            border-top: 1px solid rgba(197, 160, 89, 0.3);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
         }
 
         .family-motto h2 {
+            font-family: 'Cormorant Garamond', serif;
             color: var(--pale-gold);
-            font-size: clamp(25px, 4vw, 38px);
+            font-size: clamp(28px, 4vw, 42px);
             font-style: italic;
-            margin-bottom: 18px;
+            font-weight: 400;
+            margin-bottom: 14px;
         }
 
         .family-motto p {
             color: var(--silver);
-            letter-spacing: 3px;
+            letter-spacing: 0.25em;
             font-size: 12px;
+            text-transform: uppercase;
         }
 
         /* =====================================
-           PURPLE, GOLD AND SILVER PARTICLES
+           TRANSPARENT FOOTER
+        ===================================== */
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 48px 20px;
+            background: transparent;
+            border-top: none;
+            color: var(--muted-silver);
+            font-size: 13px;
+            letter-spacing: 0.08em;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer .footer-brand {
+            font-family: 'Cinzel', serif;
+            color: var(--pale-gold);
+            font-size: 15px;
+            letter-spacing: 0.2em;
+        }
+
+        /* =====================================
+           CURSOR SPARKLES
         ===================================== */
 
         .cursor-particle {
             position: fixed;
             top: 0;
             left: 0;
-            width: 7px;
-            height: 7px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             pointer-events: none;
             z-index: 99999;
-            animation: cursorFall 1.2s ease-out forwards;
+            animation: cursorFall 1.3s ease-out forwards;
         }
 
         @keyframes cursorFall {
             0% {
-                opacity: 1;
+                opacity: 0.95;
                 transform: translate(0, 0) scale(1);
             }
 
             100% {
                 opacity: 0;
-                transform: translate(var(--drift), 65px) scale(0);
+                transform: translate(var(--drift), 55px) scale(0);
             }
         }
 
@@ -427,19 +601,34 @@
            MOBILE LAYOUT
         ===================================== */
 
+        @media (max-width: 900px) {
+            .destination-grid {
+                grid-template-columns: 1fr;
+                max-width: 460px;
+                margin: 0 auto;
+            }
+        }
+
         @media (max-width: 750px) {
-
-            .hero {
-                min-height: 75vh;
-                padding: 60px 15px;
+            .navbar {
+                flex-direction: column;
+                gap: 14px;
+                padding: 16px;
             }
 
-            .hero-content {
-                padding: 35px 15px;
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
             }
 
-            .welcome-text {
-                letter-spacing: 4px;
+            .hero-frame {
+                padding: 44px 20px;
+            }
+
+            .corner-filigree {
+                width: 65px;
+                height: 65px;
             }
 
             .hero-buttons {
@@ -447,13 +636,9 @@
                 align-items: center;
             }
 
-            .hero-buttons a {
+            .gilded-btn {
                 width: 100%;
                 max-width: 280px;
-            }
-
-            .destination-grid {
-                grid-template-columns: 1fr;
             }
         }
 
@@ -463,14 +648,17 @@
 
 <body>
 
+    <!-- FLOATING BACKGROUND PARTICLES -->
+    <canvas id="gilded-particles"></canvas>
+
     <!-- NAVIGATION -->
 
     <header>
         <nav class="navbar">
 
-            <div class="logo">
-                ✦ The Gilded Family
-            </div>
+            <a href="index.html" class="logo">
+                ✦ THE GILDED FAMILY
+            </a>
 
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
@@ -484,53 +672,61 @@
 
     <main>
 
-        <!-- GRAND ROYAL WELCOME -->
+        <!-- GRAND WELCOME -->
 
-        <section id="home" class="hero">
+        <section class="hero">
 
-            <div class="hero-content">
+            <div class="hero-frame">
 
-                <div class="hero-ornament">
-                    ♛ ✧ ♛
+                <div class="corner-filigree corner-tl"></div>
+                <div class="corner-filigree corner-tr"></div>
+                <div class="corner-filigree corner-bl"></div>
+                <div class="corner-filigree corner-br"></div>
+
+                <div class="royal-crest">
+                    ♛
                 </div>
 
-                <p class="welcome-text">
+                <p class="welcome-eyebrow">
                     WELCOME TO THE GILDED FAMILY
                 </p>
 
                 <h1>
-                    More Than a Family.<br>
-                    <span>A Legacy of Our Own.</span>
+                    THE GILDED FAMILY
                 </h1>
 
-                <div class="hero-divider">
-                    ✦ ❦ ✦
+                <div class="motto-divider">
+                    <div class="motto-line"></div>
+                    <div class="motto-text">
+                        United by Friendship
+                    </div>
+                    <div class="motto-line"></div>
                 </div>
 
                 <p class="hero-description">
-                    Behind these doors is a family built on friendship,
-                    laughter, loyalty, and a little bit of magic.
+                    Behind these doors is a sanctuary built on loyalty,
+                    laughter, and timeless magic.
 
                     <br><br>
 
-                    Every member has a story. Every friendship has a place.
-                    And there's always room for one more.
+                    Every member holds a story. Every friendship has a place.
+                    And there is always room for one more.
                 </p>
 
                 <div class="hero-buttons">
 
-                    <a href="family.html" class="main-button">
+                    <a href="family.html" class="gilded-btn">
                         Meet the Family
                     </a>
 
-                    <a href="community.html" class="secondary-button">
-                        Join Our Community
+                    <a href="community.html" class="gilded-btn gilded-btn-silver">
+                        Enter Community Hall
                     </a>
 
                 </div>
 
-                <div class="hero-bottom">
-                    ✦ UNITED BY FRIENDSHIP · BOUND BY LEGACY ✦
+                <div class="ornament-divider" style="margin-top: 40px;">
+                    ✦ ❖ ✦
                 </div>
 
             </div>
@@ -541,44 +737,39 @@
 
         <section class="home-intro">
 
-            <div class="section-ornament">
-                ❦ ✧ ❦
+            <div class="ornament-divider">
+                ✧ ❦ ✧
             </div>
 
             <h2>
-                Welcome to Our Home
+                Welcome to Our Manor
             </h2>
 
             <p>
-                The Gilded Family is more than a community.
-                We're a collection of friends, personalities, stories,
-                and unforgettable moments.
+                The Gilded Family is more than a community—it is a fellowship
+                of kindred spirits, shared stories, and unforgettable moments.
 
-                Whether we're gaming together, celebrating milestones,
-                sharing our creativity, or simply spending time together,
-                what matters most is the people who make this family special.
-
-                <br><br>
-
-                Come as you are. Find your place. Make yourself at home.
+                Whether we are gaming together, celebrating milestones,
+                sharing our creative craft, or gathering in quiet camaraderie,
+                what makes this house golden is the people within it.
             </p>
 
         </section>
 
-        <!-- EXPLORE THE GILDED FAMILY -->
+        <!-- EXPLORE THE ESTATE -->
 
         <section class="home-destinations">
 
-            <div class="section-ornament" style="text-align:center;">
+            <div class="ornament-divider" style="text-align: center;">
                 ♛ ✦ ♛
             </div>
 
             <h2>
-                Explore the Gilded Family
+                Explore the Estate
             </h2>
 
             <p class="destination-subtitle">
-                There's always something happening within our walls.
+                Step inside and discover what awaits behind each door.
             </p>
 
             <div class="destination-grid">
@@ -587,22 +778,18 @@
 
                 <div class="destination-card">
 
-                    <div class="destination-icon">
-                        👑
-                    </div>
+                    <div class="card-emblem">♛</div>
 
-                    <h3>
-                        Meet the Family
-                    </h3>
+                    <h3>Meet the Family</h3>
 
                     <p>
-                        Meet the wonderful personalities behind
-                        The Gilded Family. Get to know our stories,
-                        interests, and the people who make this home special.
+                        Explore the personalities, stories, and lineages
+                        behind The Gilded Family—the friends and creators
+                        who bring warmth and life to our halls.
                     </p>
 
-                    <a href="family.html">
-                        Meet Everyone
+                    <a href="family.html" class="card-link">
+                        Enter the Inner Circle →
                     </a>
 
                 </div>
@@ -611,22 +798,18 @@
 
                 <div class="destination-card">
 
-                    <div class="destination-icon">
-                        🏰
-                    </div>
+                    <div class="card-emblem">❖</div>
 
-                    <h3>
-                        Community Hall
-                    </h3>
+                    <h3>Community Hall</h3>
 
                     <p>
-                        Discover what our community stands for,
-                        find our gathering place, and become part
-                        of something special.
+                        The grand gathering space for fellowship,
+                        conversation, and shared traditions.
+                        Discover our values and take your seat at the table.
                     </p>
 
-                    <a href="community.html">
-                        Enter the Hall
+                    <a href="community.html" class="card-link">
+                        Join the Assembly →
                     </a>
 
                 </div>
@@ -635,22 +818,18 @@
 
                 <div class="destination-card">
 
-                    <div class="destination-icon">
-                        🕯️
-                    </div>
+                    <div class="card-emblem">✧</div>
 
-                    <h3>
-                        Events & Celebrations
-                    </h3>
+                    <h3>Events</h3>
 
                     <p>
-                        From family celebrations to game nights
-                        and special occasions, there's always
-                        another memory waiting to be made.
+                        An intimate calendar of game nights, seasonal
+                        celebrations, and special occasions—where new
+                        memories are forged together.
                     </p>
 
-                    <a href="events.html">
-                        View Events
+                    <a href="events.html" class="card-link">
+                        View the Calendar →
                     </a>
 
                 </div>
@@ -663,12 +842,12 @@
 
         <section class="family-motto">
 
-            <div class="section-ornament">
+            <div class="ornament-divider">
                 ✧ ❦ ✧
             </div>
 
             <h2>
-                "Family isn't always found. Sometimes it's chosen."
+                "United by Friendship. Bound by Legacy."
             </h2>
 
             <p>
@@ -683,69 +862,184 @@
 
     <footer>
 
-        <p>
-            ✦ The Gilded Family ✦
+        <p class="footer-brand">
+            ✦ THE GILDED FAMILY ✦
         </p>
 
         <p>
-            United by friendship. Bound by legacy.
+            United by Friendship. Bound by Legacy.
         </p>
 
         <p>
-            &copy; <span id="year"></span> The Gilded Family.
+            © <span id="year"></span> The Gilded Family.
             All rights reserved.
         </p>
 
     </footer>
 
-    <!-- PURPLE, GOLD AND SILVER MAGICAL CURSOR -->
+    <!-- FLOATING PARTICLES AND CURSOR EFFECTS -->
 
     <script>
 
-        document.addEventListener("mousemove", function(event) {
+        // =====================================
+        // FLOATING BACKGROUND PARTICLES
+        // =====================================
 
-            for (let i = 0; i < 2; i++) {
+        (function () {
 
-                const particle = document.createElement("div");
+            const canvas = document.getElementById("gilded-particles");
 
-                particle.className = "cursor-particle";
+            if (!canvas) return;
 
-                const colors = [
-                    "#a855f7",
-                    "#c6a45c",
-                    "#ead6a0",
-                    "#c8cbd5",
-                    "#eef0f5"
-                ];
+            const ctx = canvas.getContext("2d");
 
-                const color = colors[
-                    Math.floor(Math.random() * colors.length)
-                ];
+            if (!ctx) return;
 
-                particle.style.background = color;
+            let width;
+            let height;
+            let particles = [];
 
-                particle.style.boxShadow = `0 0 10px ${color}`;
+            const palette = [
+                { color: "197, 160, 89", alpha: 0.55 },
+                { color: "234, 212, 155", alpha: 0.45 },
+                { color: "216, 220, 227", alpha: 0.40 },
+                { color: "147, 92, 219", alpha: 0.45 }
+            ];
 
-                particle.style.left =
-                    (event.clientX + (Math.random() * 12 - 6)) + "px";
+            function init() {
 
-                particle.style.top =
-                    (event.clientY + (Math.random() * 12 - 6)) + "px";
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
 
-                particle.style.setProperty(
-                    "--drift",
-                    (Math.random() * 70 - 35) + "px"
-                );
+                const count = Math.min(42, Math.floor(width / 32));
 
-                document.body.appendChild(particle);
+                particles = Array.from({ length: count }, () => {
 
-                setTimeout(function() {
-                    particle.remove();
-                }, 1200);
+                    const tone = palette[
+                        Math.floor(Math.random() * palette.length)
+                    ];
+
+                    return {
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 2 + 0.8,
+                        vx: (Math.random() - 0.5) * 0.25,
+                        vy: -(Math.random() * 0.35 + 0.1),
+                        tone: tone,
+                        phase: Math.random() * Math.PI * 2
+                    };
+
+                });
 
             }
 
+            function animate() {
+
+                ctx.clearRect(0, 0, width, height);
+
+                for (const p of particles) {
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.phase += 0.02;
+
+                    if (p.y < -10) p.y = height + 10;
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    const glowAlpha =
+                        p.tone.alpha * (0.6 + 0.4 * Math.sin(p.phase));
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+                        p.x,
+                        p.y,
+                        p.radius,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.fillStyle =
+                        `rgba(${p.tone.color}, ${glowAlpha})`;
+
+                    ctx.shadowBlur = 10;
+
+                    ctx.shadowColor =
+                        `rgba(${p.tone.color}, 0.8)`;
+
+                    ctx.fill();
+
+                }
+
+                ctx.shadowBlur = 0;
+
+                requestAnimationFrame(animate);
+
+            }
+
+            window.addEventListener("resize", init);
+
+            init();
+            animate();
+
+        })();
+
+
+        // =====================================
+        // GILDED CURSOR SPARKLE TRAIL
+        // =====================================
+
+        document.addEventListener("mousemove", function (event) {
+
+            if (Math.random() > 0.45) return;
+
+            const particle = document.createElement("div");
+
+            particle.className = "cursor-particle";
+
+            const colors = [
+                "#c5a059",
+                "#ead49b",
+                "#d8dce3",
+                "#8b5cf6"
+            ];
+
+            const color = colors[
+                Math.floor(Math.random() * colors.length)
+            ];
+
+            particle.style.background = color;
+
+            particle.style.boxShadow = `0 0 8px ${color}`;
+
+            particle.style.left =
+                (event.clientX + (Math.random() * 10 - 5)) + "px";
+
+            particle.style.top =
+                (event.clientY + (Math.random() * 10 - 5)) + "px";
+
+            particle.style.setProperty(
+                "--drift",
+                (Math.random() * 50 - 25) + "px"
+            );
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 1300);
+
         });
+
+
+        // =====================================
+        // FOOTER YEAR
+        // =====================================
+
+        const yearEl = document.getElementById("year");
+
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
 
     </script>
 
