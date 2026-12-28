@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,6 +9,221 @@
     <title>Meet Oncer | The Gilded Family</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =====================================
+           ONCER'S ENCHANTED TEAL THEME
+        ===================================== */
+
+        body {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(26, 190, 177, 0.17), transparent 35%),
+                radial-gradient(circle at 85% 75%, rgba(49, 112, 151, 0.18), transparent 35%),
+                #071b20;
+        }
+
+        .oncer-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 50px 35px;
+            background: linear-gradient(
+                145deg,
+                rgba(12, 48, 53, 0.98),
+                rgba(5, 24, 31, 0.98)
+            );
+            border: 2px solid #38b9b0;
+            border-radius: 18px;
+            box-shadow:
+                0 0 30px rgba(56, 185, 176, 0.18),
+                0 0 60px rgba(24, 105, 135, 0.12);
+            overflow: hidden;
+        }
+
+        .oncer-container::before {
+            content: "✧ 🦋 ✦ 🦋 ✧";
+            display: block;
+            text-align: center;
+            font-size: 21px;
+            letter-spacing: 12px;
+            color: #70e2d8;
+            margin-bottom: 25px;
+        }
+
+        .oncer-container .section-label {
+            color: #70e2d8;
+            letter-spacing: 4px;
+        }
+
+        .oncer-container h1 {
+            color: #8cece3;
+            text-shadow:
+                0 0 12px rgba(56, 185, 176, 0.45),
+                0 0 25px rgba(56, 185, 176, 0.2);
+        }
+
+        .oncer-container h2 {
+            color: #76dcd4;
+        }
+
+        .oncer-container h3 {
+            color: #8cece3;
+        }
+
+        .oncer-container .profile-portrait img {
+            border: 4px solid #38b9b0;
+            box-shadow:
+                0 0 20px rgba(56, 185, 176, 0.3),
+                0 0 35px rgba(56, 185, 176, 0.15);
+        }
+
+        .oncer-container .member-role {
+            color: #a7d8d8;
+        }
+
+        .oncer-container .profile-divider {
+            color: #70e2d8;
+            font-size: 20px;
+            letter-spacing: 5px;
+            margin: 30px 0;
+        }
+
+        .oncer-container .profile-about {
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(56, 185, 176, 0.4);
+            border-radius: 14px;
+        }
+
+        .oncer-container .profile-about p {
+            color: #d6eeee;
+            line-height: 2;
+            white-space: pre-line;
+        }
+
+        .oncer-container .profile-socials {
+            margin-top: 35px;
+        }
+
+        .oncer-container .profile-socials a {
+            display: inline-block;
+            background: rgba(22, 107, 111, 0.35);
+            color: #a5f0e8;
+            border: 1px solid #38b9b0;
+            padding: 12px 20px;
+            margin: 7px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .oncer-container .profile-socials a:hover {
+            background: #38b9b0;
+            color: #071b20;
+            box-shadow: 0 0 18px rgba(56, 185, 176, 0.5);
+        }
+
+        .oncer-container .secondary-button {
+            display: inline-block;
+            margin-top: 30px;
+            border: 1px solid #38b9b0;
+            color: #8cece3;
+        }
+
+        .oncer-container .secondary-button:hover {
+            background: #38b9b0;
+            color: #071b20;
+        }
+
+        /* MAGICAL DECORATIONS */
+
+        .oncer-decor {
+            text-align: center;
+            font-size: 27px;
+            letter-spacing: 12px;
+            margin: 25px 0;
+        }
+
+        .oncer-tagline {
+            text-align: center;
+            color: #70e2d8;
+            font-style: italic;
+            letter-spacing: 3px;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        .oncer-glow-divider {
+            width: 70%;
+            height: 2px;
+            margin: 30px auto;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #38b9b0,
+                #b7f4ec,
+                #38b9b0,
+                transparent
+            );
+        }
+
+        /* FLOATING BUTTERFLIES */
+
+        .oncer-butterfly {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            animation: butterflyFloat 6s ease-in-out forwards;
+            filter: drop-shadow(0 0 7px rgba(80, 224, 210, 0.8));
+        }
+
+        @keyframes butterflyFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) rotate(-15deg) scale(0.5);
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateY(-40px) rotate(15deg) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-130px) rotate(-20deg) scale(0.8);
+            }
+        }
+
+        /* MOON FOLLOWER */
+
+        #oncer-moon {
+            position: fixed;
+            top: 0;
+            left: 0;
+            font-size: 36px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: left 0.15s ease-out, top 0.15s ease-out;
+            filter: drop-shadow(0 0 10px rgba(80, 224, 210, 0.9));
+        }
+
+        @media (max-width: 600px) {
+            .oncer-container {
+                margin: 25px 12px;
+                padding: 30px 18px;
+            }
+
+            .oncer-container .profile-about {
+                padding: 20px;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
@@ -32,45 +247,53 @@
     <!-- ONCER PROFILE -->
     <main class="profile-page">
 
-        <section class="profile-container">
+        <section class="profile-container oncer-container">
 
-            <p class="section-label">A MEMBER OF THE GILDED FAMILY</p>
+            <div class="oncer-decor">🌙 🦋 ✧ 🐺 🦋</div>
+
+            <p class="section-label">
+                A MEMBER OF THE GILDED FAMILY
+            </p>
 
             <h1>Meet Oncer!</h1>
 
             <div class="profile-portrait">
-            <img src="images/oncer.png" alt="Oncer's character portrait">
+                <img src="images/oncer.png" alt="Oncer's character portrait">
             </div>
 
             <h2>Joined the family in 2025</h2>
 
             <p class="member-role">Family Member</p>
 
-            <div class="profile-divider">✦ Wolf ✦</div>
+            <div class="profile-divider">✦ Wolf of the Moonlit Forest ✦</div>
+
+            <div class="oncer-decor">📚 ✧ 🦋 ✧ 🕯️</div>
 
             <div class="profile-about">
 
-                <h3>About Me</h3>
+                <h3>📖 About Me</h3>
 
                 <p>
-                   Hey there! I'm Oncer! My name is inspired by the show *Once Upon a Time*, and I'm a pretty chill person who loves hanging out, chatting, and getting into the most random conversations imaginable!
+Hey there! I'm Oncer! My name is inspired by the show *Once Upon a Time*, and I'm a pretty chill person who loves hanging out, chatting, and getting into the most random conversations imaginable!
 
+I'm a crafty soul who enjoys crafting, gaming, and curling up with a good book (especially a spicy romance or two 😄). Whether I'm exploring a new game, working on a creative project, or getting lost in a story, there's always something keeping me entertained.
 
-                   I'm a crafty soul who enjoys crafting, gaming, and curling up with a good book (especially a spicy romance or two 😄). Whether I'm exploring a new game, working on a creative project, or getting lost in a story, there's always something keeping me entertained.
+My friends mean the world to me. To me, they're more like family, and I care deeply about every single one of them. You'll usually find me hanging out in chat, catching up with everyone, seeing what's going on, and always excited to make new friends to game and spend time with.
 
+And if you ever need someone to talk to, vent to, or just share your random thoughts with, I'm always happy to lend an open ear.
 
-                   My friends mean the world to me. To me, they're more like family, and I care deeply about every single one of them. You'll usually find me hanging out in chat, catching up with everyone, seeing what's going on, and always excited to make new friends to game and spend time with.
-
-                   And if you ever need someone to talk to, vent to, or just share your random thoughts with, I'm always happy to lend an open ear.
-
-                   So come say hello, pull up a chair, and let's chat. There's always room for one more friend in my little corner of the family! 💚
+So come say hello, pull up a chair, and let's chat. There's always room for one more friend in my little corner of the family! 💚
                 </p>
 
             </div>
 
+            <div class="oncer-glow-divider"></div>
+
+            <div class="oncer-decor">🐺 🌙 📚 🦋</div>
+
             <div class="profile-socials">
 
-                <h3>Find Me Around the Realm</h3>
+                <h3>✨ Find Me Around the Realm</h3>
 
                 <a href="https://discord.gg/WTTWDQssKp"
                     class="main-button"
@@ -79,21 +302,24 @@
                     Oncer's Discord
                 </a>
 
-               <a href="https://oncercreations.com/"
+                <a href="https://oncercreations.com/"
                     class="main-button"
                     target="_blank"
                     rel="noopener noreferrer">
                     Oncer's Website
-                
                 </a>
 
                 <a href="https://www.twitch.tv/oncer2226"
                     class="main-button"
                     target="_blank"
                     rel="noopener noreferrer">
-                     Oncer's Twitch
+                    Oncer's Twitch
                 </a>
 
+            </div>
+
+            <div class="oncer-tagline">
+                ✦ LOST BETWEEN THE PAGES AND THE STARS ✦
             </div>
 
             <a href="index.html#family" class="secondary-button">
@@ -108,32 +334,50 @@
         <p>✦ The Gilded Family ✦</p>
         <p>A family among the trees.</p>
     </footer>
-<!-- ONCER'S MOUSE-FOLLOWING CRESCENT MOON -->
-<div id="oncer-moon">🌙</div>
 
-<style>
-    #oncer-moon {
-        position: fixed;
-        top: 0;
-        left: 0;
-        font-size: 34px;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        transition: left 0.15s ease-out, top 0.15s ease-out;
-        filter: drop-shadow(0 0 8px rgba(198, 164, 92, 0.8));
-    }
-</style>
+    <!-- ONCER'S MOUSE-FOLLOWING CRESCENT MOON -->
+    <div id="oncer-moon">🌙</div>
 
-<script>
-    const oncerMoon = document.getElementById("oncer-moon");
+    <script>
 
-    document.addEventListener("mousemove", (event) => {
-        oncerMoon.style.left = event.clientX + "px";
-        oncerMoon.style.top = event.clientY + "px";
-    });
-</script>
+        // CRESCENT MOON FOLLOWER
+
+        const oncerMoon = document.getElementById("oncer-moon");
+
+        document.addEventListener("mousemove", (event) => {
+            oncerMoon.style.left = event.clientX + "px";
+            oncerMoon.style.top = event.clientY + "px";
+        });
+
+        // FLOATING TEAL BUTTERFLIES
+
+        setInterval(() => {
+
+            const butterfly = document.createElement("div");
+
+            butterfly.className = "oncer-butterfly";
+
+            butterfly.textContent = ["🦋", "✧", "✨"][
+                Math.floor(Math.random() * 3)
+            ];
+
+            butterfly.style.left = Math.random() * 100 + "vw";
+            butterfly.style.top = Math.random() * 100 + "vh";
+            butterfly.style.fontSize =
+                (14 + Math.random() * 17) + "px";
+
+            document.body.appendChild(butterfly);
+
+            setTimeout(() => {
+                butterfly.remove();
+            }, 6000);
+
+        }, 1200);
+
+    </script>
+
     <script src="script.js"></script>
 
 </body>
 </html>
+```
