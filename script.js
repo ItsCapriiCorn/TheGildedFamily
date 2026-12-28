@@ -1,0 +1,111 @@
+
+// ========================================
+// THE GILDED FAMILY
+// Website Magic
+// ========================================
+
+
+// WELCOME MESSAGE
+console.log(
+    "Welcome to The Gilded Family! May your stay be magical. ✨"
+);
+
+
+// FOOTER YEAR
+const footer = document.querySelector("footer");
+
+if (footer) {
+    const year = new Date().getFullYear();
+
+    const copyright = document.createElement("p");
+    copyright.className = "copyright";
+    copyright.textContent = `© ${year} The Gilded Family`;
+
+    footer.appendChild(copyright);
+}
+
+
+// SCROLL REVEAL ANIMATIONS
+const revealElements = document.querySelectorAll(
+    ".about, .community-card, .events"
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+
+// MAGICAL SPARKLES
+function createSparkle() {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = "✦";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.animationDuration =
+        (Math.random() * 4 + 4) + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 8000);
+}
+
+// Create sparkles occasionally
+setInterval(createSparkle, 1200);
+
+// ========================================
+// EVENT CALENDAR FILTERS
+// ========================================
+
+const filterButtons = document.querySelectorAll(".filter-button");
+const eventCards = document.querySelectorAll(".event-card");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const selectedFilter = button.dataset.filter;
+
+        // Update active button
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Filter event cards
+        eventCards.forEach(card => {
+
+            const category = card.dataset.category;
+
+            if (
+                selectedFilter === "all" ||
+                category === selectedFilter
+            ) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+
+    });
+
+});

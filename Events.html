@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Events | The Gilded Family</title>
+
+    <meta name="description" content="Discover upcoming events and celebrations at The Gilded Family.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">✦ The Gilded Family</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="family.html">Meet the Family</a></li>
+                <li><a href="community.html">Community Hall</a></li>
+                <li><a href="events.html">Events</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- EVENTS CALENDAR -->
+    <section id="events" class="events-calendar">
+
+        <p class="section-label">MEMORIES WAITING TO BE MADE</p>
+
+        <h2>The Family Gathering Board</h2>
+
+        <p class="calendar-intro">
+            There's always something magical around the corner.
+            See what adventures await our family!
+        </p>
+
+        <!-- EVENT FILTERS -->
+        <div class="event-filters">
+
+            <button class="filter-button active" data-filter="all">
+                All Events
+            </button>
+
+            <button class="filter-button" data-filter="social">
+                Social
+            </button>
+
+            <button class="filter-button" data-filter="celebration">
+                Celebrations
+            </button>
+
+        </div>
+
+        <!-- EVENT CARDS -->
+        <div class="event-grid">
+
+            <!-- NEW YEAR -->
+            <div class="event-card" data-category="celebration">
+
+                <div class="event-icon">🎆</div>
+
+                <p class="event-category">CELEBRATION</p>
+
+                <h3>New Year's Discord / Stream Event!</h3>
+
+                <p>
+                    Bring in the New Year with us!
+                    Join the family for a night of celebration
+                    as we welcome 2027 together.
+                </p>
+
+                <div class="event-date">
+                    📅 December 31, 2026 – January 1, 2027
+                </div>
+
+                <div class="event-date">
+                    🕕 6:00 PM – 1:00 AM
+                </div>
+
+            </div>
+
+            <!-- CAPPY BIRTHDAY -->
+            <div class="event-card" data-category="social">
+
+                <div class="event-icon">🎂</div>
+
+                <p class="event-category">BIRTHDAY CELEBRATION</p>
+
+                <h3>24-Hour Birthday Stream for Cappy!</h3>
+
+                <p>
+                    Celebrate Cappy's 32nd birthday!
+                    Come hang out, join the stream,
+                    and help make this birthday special!
+                </p>
+
+                <div class="event-date">
+                    📅 January 2 – January 3, 2027
+                </div>
+
+                <div class="event-date">
+                    🕕 6:00 PM – 6:00 PM (24 Hours)
+                </div>
+
+            </div>
+
+            <!-- SERVER ANNIVERSARY -->
+            <div class="event-card" data-category="celebration">
+
+                <div class="event-icon">🏡</div>
+
+                <p class="event-category">ANNIVERSARY</p>
+
+                <h3>The Gilded Family's 2nd Anniversary!</h3>
+
+                <p>
+                    Two years of friendship, laughter,
+                    memories, and adventures!
+                    Thank you for being part of the family!
+                </p>
+
+                <div class="event-date">
+                    📅 January 15, 2027
+                </div>
+
+                <div class="event-date">
+                    ✨ Time to be announced
+                </div>
+                
+
+            </div>
+            
+<!-- KAZ AND SMORES WEDDING -->
+<div class="event-card" data-category="celebration">
+
+    <div class="event-icon">💍</div>
+
+    <p class="event-category">WEDDING</p>
+
+    <h3>Kaz and S'mores Wedding!</h3>
+
+    <p>
+        A special day celebrating love
+        and the beginning of a new chapter!
+    </p>
+
+    <div class="event-date">
+        📅 2028 — Exact date to be announced
+    </div>
+
+</div>
+
+<!-- PLANO MEMORIAL DAY TRIP -->
+<div class="event-card" data-category="social">
+
+    <div class="event-icon">🚗</div>
+
+    <p class="event-category">FAMILY TRIP</p>
+
+    <h3>Annual Plano Memorial Day Trip!</h3>
+
+    <p>
+        It's time for our annual family trip
+        to Plano! Four days of memories
+        and adventures together.
+    </p>
+
+    <div class="event-date">
+        📅 May 28–31, 2027
+    </div>
+
+</div>
+
+<!-- ONCER BIRTHDAY GET TOGETHER -->
+<div class="event-card" data-category="celebration">
+
+    <div class="event-icon">🎂</div>
+
+    <p class="event-category">BIRTHDAY CELEBRATION</p>
+
+    <h3>Oncer's Birthday Get Together</h3>
+
+    <p>
+        Come together and celebrate Oncer!
+        Let's make some wonderful memories
+        with the family.
+    </p>
+
+    <div class="event-date">
+        📅 August 25 – September 5, 2027
+    </div>
+
+</div>
+
+<!-- FIRST GILDED FAMILY RENFAIRE -->
+<div class="event-card" data-category="social">
+
+    <div class="event-icon">🏰</div>
+
+    <p class="event-category">FAMILY ADVENTURE</p>
+
+    <h3>First Gilded Family Renfaire!</h3>
+
+    <p>
+        Our first Gilded Family Renaissance Faire!
+        Dress up, explore, and enjoy
+        a magical day together.
+    </p>
+
+    <div class="event-date">
+        📅 September 4, 2027
+    </div>
+
+</div>
+
+        </div>
+
+        <div class="calendar-footer">
+            <p>✦ More adventures are always on the horizon ✦</p>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>✦ The Gilded Family ✦</p>
+        <p>Made with love, friendship, and a little magic.</p>
+        <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
