@@ -5,90 +5,379 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>The Gilded Family</title>
+    <title>The Gilded Family | A Family Among the Trees</title>
 
-    <meta name="description" content="Welcome to The Gilded Family, a cozy little corner of an enchanted woodland.">
+    <meta name="description" content="Welcome to The Gilded Family, a cozy little corner of an enchanted woodland built on friendship, laughter, and magic.">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            background:
+                linear-gradient(rgba(8, 17, 12, 0.55), rgba(8, 17, 12, 0.8)),
+                radial-gradient(ellipse at center, rgba(73, 94, 55, 0.35), transparent 65%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "✦";
+            position: absolute;
+            color: rgba(234, 214, 160, 0.5);
+            font-size: 24px;
+            animation: manorGlow 4s ease-in-out infinite alternate;
+        }
+
+        .hero::before {
+            top: 20%;
+            left: 15%;
+        }
+
+        .hero::after {
+            bottom: 22%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            width: 100%;
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(11, 24, 19, 0.55);
+            border: 1px solid rgba(198, 164, 92, 0.35);
+            border-radius: 8px;
+            box-shadow: 0 0 45px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-ornament {
+            color: var(--gold);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-text {
+            color: var(--light-gold);
+            letter-spacing: 6px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            color: var(--cream);
+            font-size: clamp(35px, 6vw, 65px);
+            line-height: 1.2;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(198, 164, 92, 0.2);
+        }
+
+        .hero h1 span {
+            color: var(--light-gold);
+            font-style: italic;
+        }
+
+        .hero-divider {
+            color: var(--gold);
+            font-size: 24px;
+            margin: 20px auto;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px auto;
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            min-width: 190px;
+            padding: 14px 25px;
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            transition: 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons .main-button {
+            background: var(--green);
+            color: var(--cream);
+        }
+
+        .hero-buttons .secondary-button {
+            background: transparent;
+            color: var(--light-gold);
+        }
+
+        .hero-buttons a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(198, 164, 92, 0.35);
+            background: var(--gold);
+            color: var(--deep-forest);
+        }
+
+        .hero-bottom {
+            color: var(--sage);
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-top: 40px;
+        }
+
+        .home-intro {
+            padding: 75px 20px;
+            text-align: center;
+            background: rgba(20, 39, 31, 0.65);
+        }
+
+        .home-intro h2 {
+            color: var(--light-gold);
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .home-intro p {
+            max-width: 700px;
+            margin: auto;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .home-destinations {
+            max-width: 1050px;
+            margin: auto;
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .destination-card {
+            text-align: center;
+            padding: 30px 22px;
+            background: rgba(20, 39, 31, 0.7);
+            border: 1px solid rgba(198, 164, 92, 0.3);
+            border-radius: 8px;
+            transition: 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(198, 164, 92, 0.12);
+        }
+
+        .destination-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .destination-card h3 {
+            color: var(--light-gold);
+            margin-bottom: 12px;
+        }
+
+        .destination-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .destination-card a {
+            color: var(--light-gold);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 4px;
+        }
+
+        .destination-card a:hover {
+            color: white;
+        }
+
+        @keyframes manorGlow {
+            from {
+                opacity: 0.3;
+                text-shadow: 0 0 5px var(--gold);
+            }
+            to {
+                opacity: 1;
+                text-shadow: 0 0 20px var(--gold);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-content {
+                padding: 35px 18px;
+            }
+
+            .welcome-text {
+                letter-spacing: 3px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .hero-bottom {
+                letter-spacing: 2px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <header>
         <nav class="navbar">
             <div class="logo">
                 ✦ The Gilded Family
             </div>
 
-           <ul class="nav-links">
-             <li><a href="index.html">Home</a></li>
-            <li><a href="family.html">Meet the Family</a></li>
-             <li><a href="community.html">Community Hall</a></li>
-             <li><a href="events.html">Events</a></li>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="family.html">Meet the Family</a></li>
+                <li><a href="community.html">Community Hall</a></li>
+                <li><a href="events.html">Events</a></li>
             </ul>
         </nav>
     </header>
 
-  
-<!-- ENCHANTED MANOR WELCOME -->
-<section id="home" class="hero">
+    <main>
 
-    <div class="hero-content">
+        <!-- ENCHANTED MANOR WELCOME -->
+        <section id="home" class="hero">
 
-        <div class="hero-ornament">✧ ❦ ✧</div>
+            <div class="hero-content">
 
-        <p class="welcome-text">
-            WELCOME, TRAVELER
-        </p>
+                <div class="hero-ornament">✧ ❦ ✧</div>
 
-        <h1>
-            Beyond the Forest,<br>
-            <span>There Is Family.</span>
-        </h1>
+                <p class="welcome-text">
+                    WELCOME, TRAVELER
+                </p>
 
-        <div class="hero-divider">
-            <span>✦</span>
-        </div>
+                <h1>
+                    Beyond the Forest,<br>
+                    <span>There Is Family.</span>
+                </h1>
 
-        <p class="hero-description">
-            Hidden among the trees lies a place
-            built on friendship, laughter, and magic.
+                <div class="hero-divider">
+                    ✦
+                </div>
 
-            <br><br>
+                <p class="hero-description">
+                    Hidden among the trees lies a place
+                    built on friendship, laughter, and magic.
 
-            Welcome home to The Gilded Family.
-        </p>
+                    <br><br>
 
-        <div class="hero-buttons">
+                    A place where adventures are shared,
+                    memories are made, and everyone has a place
+                    around the fire.
 
-            <a href="#about" class="main-button">
-                Enter the Manor
-            </a>
+                    <br><br>
 
-            <a href="#hall" class="secondary-button">
-                Find Our Community
-            </a>
+                    Welcome home to The Gilded Family.
+                </p>
 
-        </div>
+                <div class="hero-buttons">
 
-        <div class="hero-bottom">
-            ✦ A FAMILY AMONG THE TREES ✦
-        </div>
+                    <a href="family.html" class="main-button">
+                        Enter the Manor
+                    </a>
 
-    </div>
+                    <a href="community.html" class="secondary-button">
+                        Find Our Community
+                    </a>
 
-</section>
+                </div>
+
+                <div class="hero-bottom">
+                    ✦ A FAMILY AMONG THE TREES ✦
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="home-intro">
+
+            <p class="section-label">A PLACE TO BELONG</p>
+
+            <h2>More Than a Community</h2>
+
+            <p>
+                The Gilded Family is a gathering place for friends,
+                gamers, creators, and wonderfully unique people.
+                We've built something special together, one laugh,
+                one adventure, and one memory at a time.
+            </p>
+
+        </section>
+
+        <!-- DESTINATIONS -->
+        <section class="home-destinations">
+
+            <div class="destination-card">
+                <div class="icon">🏰</div>
+                <h3>Meet the Family</h3>
+                <p>
+                    Get to know the people who make this
+                    enchanted little corner feel like home.
+                </p>
+                <a href="family.html">Explore the Family →</a>
+            </div>
+
+            <div class="destination-card">
+                <div class="icon">🌿</div>
+                <h3>Community Hall</h3>
+                <p>
+                    Discover what brings us together
+                    and find your place among the trees.
+                </p>
+                <a href="community.html">Visit the Hall →</a>
+            </div>
+
+            <div class="destination-card">
+                <div class="icon">📜</div>
+                <h3>Upcoming Events</h3>
+                <p>
+                    From celebrations to game nights,
+                    there's always another adventure ahead.
+                </p>
+                <a href="events.html">View the Events →</a>
+            </div>
+
+        </section>
 
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
         <p>✦ The Gilded Family ✦</p>
         <p>Made with love, friendship, and a little magic.</p>
+        <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>
 
 </body>
 </html>
+```
