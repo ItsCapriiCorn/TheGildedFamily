@@ -108,7 +108,31 @@
         <p>✦ The Gilded Family ✦</p>
         <p>A family among the trees.</p>
     </footer>
+<!-- ONCER'S MOUSE-FOLLOWING CRESCENT MOON -->
+<div id="oncer-moon">🌙</div>
 
+<style>
+    #oncer-moon {
+        position: fixed;
+        top: 0;
+        left: 0;
+        font-size: 34px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: left 0.15s ease-out, top 0.15s ease-out;
+        filter: drop-shadow(0 0 8px rgba(198, 164, 92, 0.8));
+    }
+</style>
+
+<script>
+    const oncerMoon = document.getElementById("oncer-moon");
+
+    document.addEventListener("mousemove", (event) => {
+        oncerMoon.style.left = event.clientX + "px";
+        oncerMoon.style.top = event.clientY + "px";
+    });
+</script>
     <script src="script.js"></script>
 
 </body>
