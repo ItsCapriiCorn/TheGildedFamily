@@ -8,64 +8,99 @@
 
     <title>The Gilded Family</title>
 
-    <meta name="description" content="Welcome to The Gilded Family, a cozy little corner of an enchanted woodland.">
+    <meta name="description" content="Welcome to The Gilded Family, a place built on friendship, laughter, and a little bit of magic.">
 
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* =================================
-           HOMEPAGE WELCOME SECTION
-        ================================= */
+
+        /* =====================================
+           GILDED FAMILY HOMEPAGE
+        ===================================== */
+
+        :root {
+            --royal-purple: #39204f;
+            --deep-purple: #1b1028;
+            --emerald: #24533c;
+            --bright-emerald: #397b54;
+            --antique-gold: #c6a45c;
+            --pale-gold: #ead6a0;
+            --soft-white: #f4edda;
+        }
+
+
+        /* =====================================
+           GRAND MANOR WELCOME
+        ===================================== */
 
         .hero {
-            min-height: 85vh;
+            min-height: 88vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 80px 20px;
-            background:
-                linear-gradient(rgba(8, 17, 12, 0.55), rgba(8, 17, 12, 0.8)),
-                radial-gradient(ellipse at center, rgba(73, 94, 55, 0.35), transparent 65%);
             position: relative;
             overflow: hidden;
+            background:
+                radial-gradient(
+                    ellipse at 50% 35%,
+                    rgba(75, 43, 105, 0.55),
+                    transparent 65%
+                ),
+                radial-gradient(
+                    ellipse at 15% 85%,
+                    rgba(36, 83, 60, 0.35),
+                    transparent 50%
+                ),
+                linear-gradient(
+                    145deg,
+                    #100b19,
+                    #21132f 50%,
+                    #0b1813
+                );
         }
 
         .hero::before,
         .hero::after {
-            content: "✦";
             position: absolute;
-            color: rgba(234, 214, 160, 0.5);
-            font-size: 24px;
-            animation: manorGlow 4s ease-in-out infinite alternate;
+            color: rgba(234, 214, 160, 0.55);
+            font-size: 30px;
+            animation: royalGlow 4s ease-in-out infinite alternate;
+            pointer-events: none;
         }
 
         .hero::before {
-            top: 20%;
-            left: 15%;
+            content: "✧";
+            top: 17%;
+            left: 13%;
         }
 
         .hero::after {
-            bottom: 22%;
-            right: 15%;
+            content: "✦";
+            bottom: 19%;
+            right: 13%;
             animation-delay: 2s;
         }
 
-        @keyframes manorGlow {
+        @keyframes royalGlow {
             from {
                 opacity: 0.3;
-                transform: scale(0.8);
+                transform: scale(0.8) rotate(-10deg);
             }
 
             to {
                 opacity: 1;
-                transform: scale(1.2);
+                transform: scale(1.2) rotate(10deg);
             }
         }
 
-        /* Welcome message without the gold box */
+
+        /* =====================================
+           WELCOME CONTENT
+        ===================================== */
 
         .hero-content {
-            max-width: 850px;
+            max-width: 900px;
             width: 100%;
             text-align: center;
             padding: 50px 30px;
@@ -74,124 +109,153 @@
             border-radius: 0;
             box-shadow: none;
             backdrop-filter: none;
+            position: relative;
+            z-index: 1;
         }
 
         .hero-ornament {
-            color: var(--gold);
-            font-size: 32px;
-            margin-bottom: 20px;
+            color: var(--antique-gold);
+            font-size: 42px;
+            margin-bottom: 22px;
+            text-shadow: 0 0 18px rgba(198, 164, 92, 0.45);
         }
 
         .welcome-text {
-            color: var(--light-gold);
-            letter-spacing: 6px;
+            color: var(--pale-gold);
+            letter-spacing: 7px;
             font-size: 13px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            text-transform: uppercase;
         }
 
         .hero h1 {
-            color: var(--cream);
-            font-size: clamp(35px, 6vw, 65px);
+            color: var(--soft-white);
+            font-size: clamp(38px, 6vw, 70px);
             line-height: 1.2;
             margin-bottom: 25px;
-            text-shadow: 0 0 20px rgba(198, 164, 92, 0.2);
+            text-shadow: 0 0 25px rgba(198, 164, 92, 0.2);
         }
 
         .hero h1 span {
-            color: var(--light-gold);
+            color: var(--pale-gold);
             font-style: italic;
         }
 
         .hero-divider {
-            color: var(--gold);
-            font-size: 24px;
-            margin: 20px auto;
+            color: var(--antique-gold);
+            font-size: 27px;
+            margin: 25px auto;
         }
 
         .hero-description {
-            color: var(--muted);
-            font-size: 17px;
+            color: #d3c9d8;
+            font-size: 18px;
             line-height: 1.9;
-            max-width: 600px;
-            margin: 0 auto 30px;
+            max-width: 650px;
+            margin: 0 auto 35px;
         }
+
+        .hero-bottom {
+            color: var(--pale-gold);
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-top: 45px;
+            opacity: 0.8;
+        }
+
+
+        /* =====================================
+           WELCOME BUTTONS
+        ===================================== */
 
         .hero-buttons {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 15px;
-            margin: 30px auto;
+            gap: 18px;
+            margin: 35px auto;
         }
 
         .hero-buttons a {
             display: inline-block;
-            min-width: 190px;
-            padding: 14px 25px;
+            min-width: 205px;
+            padding: 15px 26px;
             text-decoration: none;
-            border: 1px solid var(--gold);
-            border-radius: 4px;
+            border: 1px solid var(--antique-gold);
+            border-radius: 3px;
             transition: 0.3s ease;
             letter-spacing: 1px;
         }
 
         .hero-buttons .main-button {
-            background: var(--green);
-            color: var(--cream);
+            background: var(--royal-purple);
+            color: var(--soft-white);
         }
 
         .hero-buttons .secondary-button {
-            background: transparent;
-            color: var(--light-gold);
+            background: rgba(36, 83, 60, 0.25);
+            color: var(--pale-gold);
         }
 
         .hero-buttons a:hover {
             transform: translateY(-4px);
-            box-shadow: 0 0 20px rgba(198, 164, 92, 0.35);
-            background: var(--gold);
-            color: var(--deep-forest);
+            box-shadow: 0 0 22px rgba(198, 164, 92, 0.4);
+            background: var(--antique-gold);
+            color: #17101e;
         }
 
 
-        /* =================================
-           HOMEPAGE INTRODUCTION
-        ================================= */
+        /* =====================================
+           INTRODUCTION
+        ===================================== */
 
         .home-intro {
-            padding: 80px 20px 50px;
+            padding: 90px 25px 75px;
             text-align: center;
-            max-width: 950px;
+            max-width: 1000px;
             margin: auto;
         }
 
+        .section-ornament {
+            color: var(--antique-gold);
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
         .home-intro h2 {
-            color: var(--light-gold);
-            font-size: clamp(26px, 4vw, 38px);
-            margin-bottom: 20px;
+            color: var(--pale-gold);
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 22px;
         }
 
         .home-intro p {
             color: var(--muted);
             font-size: 17px;
-            line-height: 1.9;
+            line-height: 2;
         }
 
 
-        /* =================================
-           HOMEPAGE DESTINATION CARDS
-        ================================= */
+        /* =====================================
+           OUR FAMILY DESTINATIONS
+        ===================================== */
 
         .home-destinations {
-            max-width: 1150px;
+            max-width: 1200px;
             margin: auto;
-            padding: 40px 25px 100px;
+            padding: 35px 25px 100px;
         }
 
         .home-destinations h2 {
             text-align: center;
-            color: var(--light-gold);
-            font-size: clamp(26px, 4vw, 36px);
-            margin-bottom: 40px;
+            color: var(--pale-gold);
+            font-size: clamp(27px, 4vw, 38px);
+            margin-bottom: 15px;
+        }
+
+        .destination-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 45px;
         }
 
         .destination-grid {
@@ -201,56 +265,105 @@
         }
 
         .destination-card {
-            background: rgba(20, 39, 31, 0.8);
-            border: 1px solid rgba(198, 164, 92, 0.3);
-            border-radius: 8px;
-            padding: 35px 25px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(57, 32, 79, 0.65),
+                    rgba(11, 24, 19, 0.95)
+                );
+            border: 1px solid rgba(198, 164, 92, 0.4);
+            border-radius: 5px;
+            padding: 40px 28px;
             text-align: center;
-            transition: 0.3s ease;
+            transition: 0.35s ease;
+        }
+
+        .destination-card::before {
+            content: "✧";
+            position: absolute;
+            top: 12px;
+            right: 17px;
+            color: rgba(234, 214, 160, 0.35);
+            font-size: 22px;
         }
 
         .destination-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--gold);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            transform: translateY(-8px);
+            border-color: var(--pale-gold);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
         }
 
         .destination-icon {
-            font-size: 38px;
-            margin-bottom: 15px;
+            font-size: 42px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 8px rgba(198, 164, 92, 0.3));
         }
 
         .destination-card h3 {
-            color: var(--light-gold);
-            font-size: 23px;
-            margin-bottom: 15px;
+            color: var(--pale-gold);
+            font-size: 24px;
+            margin-bottom: 17px;
         }
 
         .destination-card p {
             color: var(--muted);
-            line-height: 1.8;
-            margin-bottom: 25px;
+            line-height: 1.9;
+            margin-bottom: 28px;
         }
 
         .destination-card a {
             display: inline-block;
-            color: var(--light-gold);
-            border: 1px solid var(--gold);
-            padding: 10px 22px;
+            color: var(--pale-gold);
+            border: 1px solid var(--antique-gold);
+            padding: 11px 25px;
             text-decoration: none;
-            border-radius: 4px;
+            border-radius: 3px;
             transition: 0.3s ease;
         }
 
         .destination-card a:hover {
-            background: var(--gold);
-            color: var(--deep-forest);
+            background: var(--antique-gold);
+            color: var(--deep-purple);
         }
 
 
-        /* =================================
-           PURPLE AND GREEN CURSOR MAGIC
-        ================================= */
+        /* =====================================
+           FAMILY MOTTO
+        ===================================== */
+
+        .family-motto {
+            text-align: center;
+            padding: 65px 20px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(57, 32, 79, 0.5),
+                    rgba(20, 39, 31, 0.75),
+                    rgba(57, 32, 79, 0.5)
+                );
+            border-top: 1px solid rgba(198, 164, 92, 0.25);
+            border-bottom: 1px solid rgba(198, 164, 92, 0.25);
+        }
+
+        .family-motto h2 {
+            color: var(--pale-gold);
+            font-size: clamp(25px, 4vw, 36px);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .family-motto p {
+            color: var(--muted);
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+
+        /* =====================================
+           PURPLE AND GREEN CURSOR PARTICLES
+        ===================================== */
 
         .cursor-particle {
             position: fixed;
@@ -277,14 +390,11 @@
         }
 
 
-        /* =================================
-           MOBILE RESPONSIVENESS
-        ================================= */
+        /* =====================================
+           MOBILE LAYOUT
+        ===================================== */
 
         @media (max-width: 750px) {
-            .destination-grid {
-                grid-template-columns: 1fr;
-            }
 
             .hero {
                 min-height: 75vh;
@@ -308,18 +418,27 @@
                 width: 100%;
                 max-width: 280px;
             }
+
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+
         }
+
     </style>
+
 </head>
 
 
 <body>
 
-    <!-- =================================
+
+    <!-- =====================================
          NAVIGATION
-    ================================= -->
+    ===================================== -->
 
     <header>
+
         <nav class="navbar">
 
             <div class="logo">
@@ -334,61 +453,62 @@
             </ul>
 
         </nav>
+
     </header>
 
 
-    <!-- =================================
-         MAIN HOMEPAGE
-    ================================= -->
-
     <main>
 
-        <!-- WELCOME SECTION -->
+
+        <!-- =====================================
+             GRAND MANOR WELCOME
+        ===================================== -->
 
         <section id="home" class="hero">
 
             <div class="hero-content">
 
                 <div class="hero-ornament">
-                    ✧ ❦ ✧
+                    ♛ ✧ ♛
                 </div>
 
                 <p class="welcome-text">
-                    WELCOME, TRAVELER
+                    WELCOME TO THE GILDED FAMILY
                 </p>
 
                 <h1>
-                    Beyond the Forest,<br>
-                    <span>There Is Family.</span>
+                    More Than a Family.<br>
+                    <span>A Legacy of Our Own.</span>
                 </h1>
 
                 <div class="hero-divider">
-                    <span>✦</span>
+                    ✦ ❦ ✦
                 </div>
 
                 <p class="hero-description">
-                    Hidden among the trees lies a place built on friendship,
-                    laughter, and magic.
+                    Behind these doors is a family built on friendship,
+                    laughter, loyalty, and a little bit of magic.
 
                     <br><br>
 
-                    Welcome home to The Gilded Family.
+                    Every member has a story. Every friendship has a place.
+                    And there's always room for one more.
                 </p>
 
                 <div class="hero-buttons">
 
                     <a href="family.html" class="main-button">
-                        Enter the Manor
+                        Meet the Family
                     </a>
 
                     <a href="community.html" class="secondary-button">
-                        Find Our Community
+                        Join Our Community
                     </a>
 
                 </div>
 
                 <div class="hero-bottom">
-                    ✦ A FAMILY AMONG THE TREES ✦
+                    ✦ UNITED BY FRIENDSHIP · BOUND BY FAMILY ✦
                 </div>
 
             </div>
@@ -396,34 +516,58 @@
         </section>
 
 
-        <!-- INTRODUCTION -->
+        <!-- =====================================
+             INTRODUCTION
+        ===================================== -->
 
         <section class="home-intro">
 
+            <div class="section-ornament">
+                ❦ ✧ ❦
+            </div>
+
             <h2>
-                A Place Beyond the Ordinary
+                Welcome to Our Home
             </h2>
 
             <p>
-                Every forest has its secrets, every manor has its stories,
-                and every family has a little magic of its own.
+                The Gilded Family is more than a community.
+                We're a collection of friends, personalities, stories,
+                and unforgettable moments.
 
-                The Gilded Family is a place where friendships grow,
-                memories are made, and everyone has a place among the trees.
+                Whether we're gaming together, celebrating milestones,
+                sharing our creativity, or simply spending time together,
+                what matters most is the people who make this family special.
+
+                <br><br>
+
+                Come as you are. Find your place. Make yourself at home.
             </p>
 
         </section>
 
 
-        <!-- DESTINATION CARDS -->
+        <!-- =====================================
+             EXPLORE THE GILDED FAMILY
+        ===================================== -->
 
         <section class="home-destinations">
 
+            <div class="section-ornament" style="text-align:center;">
+                ♛ ✦ ♛
+            </div>
+
             <h2>
-                Explore Our Little Corner of the Forest
+                Explore the Gilded Family
             </h2>
 
+            <p class="destination-subtitle">
+                There's always something happening within our walls.
+            </p>
+
+
             <div class="destination-grid">
+
 
                 <!-- FAMILY -->
 
@@ -438,8 +582,9 @@
                     </h3>
 
                     <p>
-                        Get to know the people who make this little
-                        woodland home what it is.
+                        Meet the wonderful personalities behind
+                        The Gilded Family. Get to know our stories,
+                        interests, and the people who make this home special.
                     </p>
 
                     <a href="family.html">
@@ -462,8 +607,9 @@
                     </h3>
 
                     <p>
-                        Discover our community, what we stand for,
-                        and where all the magic happens.
+                        Discover what our community stands for,
+                        find our gathering place, and become part
+                        of something special.
                     </p>
 
                     <a href="community.html">
@@ -478,16 +624,17 @@
                 <div class="destination-card">
 
                     <div class="destination-icon">
-                        ✨
+                        🕯️
                     </div>
 
                     <h3>
-                        Upcoming Events
+                        Events & Celebrations
                     </h3>
 
                     <p>
-                        See what adventures, celebrations,
-                        and gatherings await our family.
+                        From family celebrations to game nights
+                        and special occasions, there's always
+                        another memory waiting to be made.
                     </p>
 
                     <a href="events.html">
@@ -496,38 +643,64 @@
 
                 </div>
 
+
             </div>
 
         </section>
 
+
+        <!-- =====================================
+             FAMILY MOTTO
+        ===================================== -->
+
+        <section class="family-motto">
+
+            <div class="section-ornament">
+                ✧ ❦ ✧
+            </div>
+
+            <h2>
+                "Family isn't always found. Sometimes it's chosen."
+            </h2>
+
+            <p>
+                THE GILDED FAMILY · ESTABLISHED JANUARY 15, 2025
+            </p>
+
+        </section>
+
+
     </main>
 
 
-    <!-- =================================
+    <!-- =====================================
          FOOTER
-    ================================= -->
+    ===================================== -->
 
     <footer>
+
         <p>
             ✦ The Gilded Family ✦
         </p>
 
         <p>
-            A family among the trees.
+            United by friendship. Bound by family.
         </p>
 
         <p>
             &copy; <span id="year"></span> The Gilded Family.
             All rights reserved.
         </p>
+
     </footer>
 
 
-    <!-- =================================
-         MAGICAL CURSOR PARTICLES
-    ================================= -->
+    <!-- =====================================
+         PURPLE AND GREEN MAGICAL CURSOR
+    ===================================== -->
 
     <script>
+
         document.addEventListener("mousemove", function(event) {
 
             for (let i = 0; i < 2; i++) {
@@ -571,6 +744,7 @@
             }
 
         });
+
     </script>
 
 
@@ -579,5 +753,6 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>
 ```
