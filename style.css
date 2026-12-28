@@ -33,10 +33,10 @@ body {
 
 /* NAVIGATION */
 header {
-    background: rgba(11, 24, 19, 0.96);
-    border-bottom: 1px solid rgba(198, 164, 92, 0.3);
-    position: sticky;
-    top: 0;
+    background: transparent;
+    border-bottom: none;
+    position: static;
+    width: 100%;
     z-index: 100;
 }
 
