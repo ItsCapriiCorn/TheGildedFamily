@@ -72,7 +72,31 @@
         <p>Made with love, friendship, and a little magic.</p>
         <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
     </footer>
+<!-- S'MORES' MOUSE-FOLLOWING HUFFLEPUFF BADGER -->
+<div id="smores-badger">🦡</div>
 
+<style>
+    #smores-badger {
+        position: fixed;
+        top: 0;
+        left: 0;
+        font-size: 36px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: left 0.15s ease-out, top 0.15s ease-out;
+        filter: drop-shadow(0 0 7px rgba(234, 190, 90, 0.8));
+    }
+</style>
+
+<script>
+    const smoresBadger = document.getElementById("smores-badger");
+
+    document.addEventListener("mousemove", (event) => {
+        smoresBadger.style.left = event.clientX + "px";
+        smoresBadger.style.top = event.clientY + "px";
+    });
+</script>
     <script src="script.js"></script>
 
 </body>
