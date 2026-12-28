@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -99,7 +99,31 @@
         <p>✦ The Gilded Family ✦</p>
         <p>A family among the trees.</p>
     </footer>
+<!-- BIRB'S MOUSE-FOLLOWING SNOW OWL -->
+<div id="birb-owl">🦉</div>
 
+<style>
+    #birb-owl {
+        position: fixed;
+        top: 0;
+        left: 0;
+        font-size: 34px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: left 0.15s ease-out, top 0.15s ease-out;
+        filter: drop-shadow(0 0 6px rgba(234, 214, 160, 0.7));
+    }
+</style>
+
+<script>
+    const birbOwl = document.getElementById("birb-owl");
+
+    document.addEventListener("mousemove", (event) => {
+        birbOwl.style.left = event.clientX + "px";
+        birbOwl.style.top = event.clientY + "px";
+    });
+</script>
     <script src="script.js"></script>
 
 </body>
