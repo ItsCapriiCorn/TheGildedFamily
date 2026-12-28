@@ -4,9 +4,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>S'mores | The Gilded Family</title>
-    <meta name="description" content="Meet S'mores, a member of The Gilded Family.">
+    <meta name="description" content="Enter S'mores' magical Hufflepuff hideaway.">
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* S'MORES' MAGICAL HUFFLEPUFF THEME */
+
+        body {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(198, 153, 57, 0.12), transparent 30%),
+                radial-gradient(circle at 85% 70%, rgba(112, 75, 32, 0.18), transparent 35%),
+                #17140f;
+        }
+
+        .smores-profile {
+            position: relative;
+            max-width: 950px;
+            margin: 60px auto;
+            padding: 50px 35px;
+            background: linear-gradient(145deg, #292117, #17140f);
+            border: 2px solid #c6a45c;
+            border-radius: 18px;
+            box-shadow: 0 0 30px rgba(198, 164, 92, 0.16);
+            overflow: hidden;
+        }
+
+        .smores-profile::before {
+            content: "✦  ✧  ✦  ✧  ✦";
+            display: block;
+            text-align: center;
+            color: #d6b86e;
+            letter-spacing: 18px;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .smores-profile .profile-portrait img {
+            border: 4px solid #c6a45c;
+            box-shadow: 0 0 25px rgba(234, 190, 90, 0.25);
+        }
+
+        .smores-profile .section-label {
+            color: #e4c46f;
+            letter-spacing: 4px;
+        }
+
+        .smores-profile h1 {
+            color: #f1d58d;
+            text-shadow: 0 0 15px rgba(234, 190, 90, 0.35);
+        }
+
+        .smores-profile .profile-subtitle {
+            color: #d4bd8a;
+            font-style: italic;
+        }
+
+        .smores-profile .profile-content {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(244, 237, 218, 0.06);
+            border: 1px solid rgba(198, 164, 92, 0.4);
+            border-radius: 12px;
+        }
+
+        .smores-profile h2 {
+            color: #e4c46f;
+            font-family: Georgia, serif;
+            border-bottom: 1px solid rgba(198, 164, 92, 0.35);
+            padding-bottom: 10px;
+        }
+
+        .smores-profile p {
+            color: #eee2c5;
+        }
+
+        .smores-profile .profile-links a {
+            display: inline-block;
+            color: #f1d58d;
+            border: 1px solid #c6a45c;
+            padding: 10px 18px;
+            margin: 6px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .smores-profile .profile-links a:hover {
+            background: #c6a45c;
+            color: #17140f;
+            box-shadow: 0 0 15px rgba(234, 190, 90, 0.4);
+        }
+
+        .smores-profile .main-button {
+            background: #9b762e;
+            color: #fff4d5;
+            border: 1px solid #e4c46f;
+        }
+
+        .smores-profile .main-button:hover {
+            background: #c6a45c;
+            color: #17140f;
+        }
+
+        .smores-decor {
+            text-align: center;
+            color: #d6b86e;
+            font-size: 25px;
+            letter-spacing: 12px;
+            margin: 25px 0;
+        }
+
+        .smores-magic {
+            text-align: center;
+            color: #d6b86e;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        .smores-profile .main-button {
+            display: inline-block;
+            margin-top: 30px;
+        }
+
+        /* FLOATING GOLDEN SPARKLES */
+
+        .smores-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            color: #e4c46f;
+            animation: sparkleFloat 4s ease-out forwards;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5) rotate(0deg);
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.2) rotate(180deg);
+            }
+        }
+
+        /* BADGER COMPANION */
+
+        #smores-badger {
+            position: fixed;
+            top: 0;
+            left: 0;
+            font-size: 36px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: left 0.15s ease-out, top 0.15s ease-out;
+            filter: drop-shadow(0 0 8px rgba(234, 190, 90, 0.8));
+        }
+
+        @media (max-width: 600px) {
+            .smores-profile {
+                margin: 25px 12px;
+                padding: 30px 18px;
+            }
+
+            .smores-profile .profile-content {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -24,47 +199,59 @@
     </header>
 
     <main>
-        <section class="profile">
+
+        <section class="profile smores-profile">
+
+            <div class="smores-decor">🕯️ ✧ 🪄 ✧ 🕯️</div>
 
             <div class="profile-portrait">
                 <img src="images/smores.png" alt="S'mores' portrait">
             </div>
 
-            <p class="section-label">MEMBER OF THE GILDED FAMILY</p>
+            <p class="section-label">✦ MEMBER OF THE GILDED FAMILY ✦</p>
 
             <h1>S'mores</h1>
 
             <p class="profile-subtitle">
-                A valued part of our family.
+                A little magic, a little mischief, and a whole lot of Hufflepuff heart.
             </p>
 
+            <div class="smores-decor">☽ ✧ 🦡 ✧ ☾</div>
+
             <div class="profile-content">
-                <h2>About S'mores</h2>
+
+                <h2>📖 About S'mores</h2>
 
                 <p>
                     S'mores is a valued member of The Gilded Family.
                     More about S'mores' story coming soon!
                 </p>
 
-                <h2>Personality & Interests</h2>
+                <h2>🪄 Personality & Interests</h2>
 
                 <p>
                     S'mores' personality, hobbies, and interests
                     will be added here soon.
                 </p>
 
-                <h2>Find S'mores</h2>
+                <h2>🧪 Find S'mores</h2>
 
                 <div class="profile-links">
                     <a href="#" target="_blank" rel="noopener noreferrer">Twitch</a>
                     <a href="#" target="_blank" rel="noopener noreferrer">Discord</a>
                     <a href="#" target="_blank" rel="noopener noreferrer">Other Links</a>
                 </div>
+
+            </div>
+
+            <div class="smores-magic">
+                ✦ Badgers, books, and a little bit of magic ✦
             </div>
 
             <a href="family.html" class="main-button">← Back to the Family</a>
 
         </section>
+
     </main>
 
     <footer>
@@ -72,32 +259,39 @@
         <p>Made with love, friendship, and a little magic.</p>
         <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
     </footer>
-<!-- S'MORES' MOUSE-FOLLOWING HUFFLEPUFF BADGER -->
-<div id="smores-badger">🦡</div>
 
-<style>
-    #smores-badger {
-        position: fixed;
-        top: 0;
-        left: 0;
-        font-size: 36px;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        transition: left 0.15s ease-out, top 0.15s ease-out;
-        filter: drop-shadow(0 0 7px rgba(234, 190, 90, 0.8));
-    }
-</style>
+    <!-- S'MORES' MOUSE-FOLLOWING HUFFLEPUFF BADGER -->
+    <div id="smores-badger">🦡</div>
 
-<script>
-    const smoresBadger = document.getElementById("smores-badger");
+    <script>
+        const smoresBadger = document.getElementById("smores-badger");
 
-    document.addEventListener("mousemove", (event) => {
-        smoresBadger.style.left = event.clientX + "px";
-        smoresBadger.style.top = event.clientY + "px";
-    });
-</script>
+        document.addEventListener("mousemove", (event) => {
+            smoresBadger.style.left = event.clientX + "px";
+            smoresBadger.style.top = event.clientY + "px";
+        });
+
+        // MAGICAL GOLDEN SPARKLES
+        setInterval(() => {
+            const sparkle = document.createElement("div");
+
+            sparkle.className = "smores-sparkle";
+            sparkle.textContent = ["✦", "✧", "✨", "⋆"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            sparkle.style.left = Math.random() * 100 + "vw";
+            sparkle.style.top = Math.random() * 100 + "vh";
+            sparkle.style.fontSize = (12 + Math.random() * 12) + "px";
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 4000);
+        }, 900);
+    </script>
+
     <script src="script.js"></script>
 
 </body>
 </html>
+```
