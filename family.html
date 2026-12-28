@@ -9,6 +9,557 @@
     <title>Meet the Family | The Gilded Family</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* =====================================
+           GILDED FAMILY DIRECTORY
+        ===================================== */
+
+        .family-directory {
+            min-height: 100vh;
+            padding: 75px 25px 100px;
+            background:
+                radial-gradient(
+                    ellipse at 15% 15%,
+                    rgba(57, 32, 79, 0.35),
+                    transparent 45%
+                ),
+                radial-gradient(
+                    ellipse at 85% 80%,
+                    rgba(36, 83, 60, 0.25),
+                    transparent 45%
+                ),
+                var(--deep-forest);
+        }
+
+        .section-label {
+            text-align: center;
+            color: var(--light-gold);
+            font-size: 12px;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+        }
+
+        .family-directory h2 {
+            text-align: center;
+            color: var(--light-gold);
+            font-size: clamp(32px, 5vw, 46px);
+            margin-bottom: 15px;
+        }
+
+        .directory-intro {
+            text-align: center;
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto 55px;
+            line-height: 1.8;
+        }
+
+
+        /* =====================================
+           MEMBER CARD GRID
+        ===================================== */
+
+        .member-grid {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+
+        /* =====================================
+           MEMBER CARDS
+        ===================================== */
+
+        .member-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+
+            padding: 22px 18px 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(57, 32, 79, 0.72),
+                    rgba(11, 24, 19, 0.96)
+                );
+
+            border: 1px solid rgba(198, 164, 92, 0.35);
+            border-radius: 7px;
+
+            transition:
+                transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+
+            overflow: hidden;
+        }
+
+        /* Purple and green glow on hover */
+
+        .member-card:hover {
+            transform: translateY(-8px);
+
+            border-color: var(--light-gold);
+
+            box-shadow:
+                0 0 12px rgba(168, 85, 247, 0.65),
+                0 0 25px rgba(57, 255, 20, 0.25),
+                0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Decorative corner details */
+
+        .member-card::before {
+            content: "✧";
+            position: absolute;
+            top: 10px;
+            right: 13px;
+            color: rgba(234, 214, 160, 0.45);
+            font-size: 19px;
+            transition: 0.3s ease;
+        }
+
+        .member-card::after {
+            content: "✧";
+            position: absolute;
+            bottom: 10px;
+            left: 13px;
+            color: rgba(234, 214, 160, 0.35);
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+
+        .member-card:hover::before,
+        .member-card:hover::after {
+            color: #b98cff;
+            text-shadow:
+                0 0 8px #a855f7,
+                0 0 15px #39ff14;
+        }
+
+
+        /* =====================================
+           MEMBER PORTRAITS
+        ===================================== */
+
+        .member-portrait {
+            width: 125px;
+            height: 125px;
+            margin: 0 auto 16px;
+
+            border-radius: 50%;
+            overflow: hidden;
+
+            border: 2px solid var(--gold);
+
+            box-shadow:
+                0 0 12px rgba(198, 164, 92, 0.2);
+
+            transition:
+                transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+        .member-card:hover .member-portrait {
+            transform: scale(1.06);
+
+            border-color: #b98cff;
+
+            box-shadow:
+                0 0 12px rgba(168, 85, 247, 0.7),
+                0 0 20px rgba(57, 255, 20, 0.3);
+        }
+
+        .member-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+
+            transition:
+                transform 0.4s ease,
+                filter 0.4s ease;
+        }
+
+        .member-card:hover .member-portrait img {
+            transform: scale(1.08);
+            filter: brightness(1.12);
+        }
+
+
+        /* =====================================
+           MEMBER INFORMATION
+        ===================================== */
+
+        .member-card h3 {
+            color: var(--light-gold);
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .member-role {
+            color: #b98cff;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .member-card > p:not(.member-role) {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.75;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+
+        /* =====================================
+           PROFILE BUTTONS
+        ===================================== */
+
+        .member-card .main-button {
+            display: inline-block;
+            width: 100%;
+            max-width: 170px;
+
+            padding: 9px 16px;
+
+            color: var(--light-gold);
+            background: rgba(57, 32, 79, 0.5);
+
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+
+            transition: 0.3s ease;
+        }
+
+        .member-card .main-button:hover {
+            background: var(--gold);
+            color: var(--deep-forest);
+
+            box-shadow:
+                0 0 12px rgba(198, 164, 92, 0.45);
+        }
+
+
+        /* =====================================
+           RESPONSIVE LAYOUT
+        ===================================== */
+
+        @media (max-width: 1050px) {
+            .member-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 750px) {
+            .member-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .member-card {
+                padding: 18px 12px 22px;
+            }
+
+            .member-portrait {
+                width: 105px;
+                height: 105px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .member-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">✦ The Gilded Family</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="family.html">Meet the Family</a></li>
+                <li><a href="community.html">Community Hall</a></li>
+                <li><a href="events.html">Events</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- FAMILY DIRECTORY -->
+
+    <main>
+
+        <section id="family" class="family-directory">
+
+            <p class="section-label">
+                ✦ THE PEOPLE BEHIND THE MAGIC ✦
+            </p>
+
+            <h2>
+                Meet the Family
+            </h2>
+
+            <p class="directory-intro">
+                Every face has a story. Every member has a place.
+                Together, we make The Gilded Family what it is.
+            </p>
+
+
+            <div class="member-grid">
+
+
+                <!-- CAPPY -->
+
+                <div class="member-card">
+
+                    <div class="member-portrait">
+                        <img src="images/cappy.png" alt="Cappy">
+                    </div>
+
+                    <h3>Cappy</h3>
+
+                    <p class="member-role">Owner</p>
+
+                    <p>
+                        The mastermind behind the family, collector of projects,
+                        creator of chaos, and keeper of the enchanted forest.
+                        Somehow manages to turn every little idea into a whole production.
+                    </p>
+
+                    <a href="cappy.html" class="main-button">About Me</a>
+
+                </div>
+
+
+                <!-- FENRIR -->
+
+                <div class="member-card">
+
+                    <div class="member-portrait">
+                        <img src="images/fenrir.png" alt="Fenrir">
+                    </div>
+
+                    <h3>Fenrir</h3>
+
+                    <p class="member-role">Co-Owner</p>
+
+                    <p>
+                        The other half of the royal troublemaking duo.
+                        A loyal heart, a fierce protector, and Cappy's partner in crime.
+                        Don't underestimate the quiet ones.
+                    </p>
+
+                    <a href="fenrir.html" class="main-button">About Me</a>
+
+                </div>
+
+
+                <!-- ONCER -->
+
+                <div class="member-card">
+
+                    <div class="member-portrait">
+                        <img src="images/oncer.png" alt="Oncer">
+                    </div>
+
+                    <h3>Oncer</h3>
+
+                    <p class="member-role">Family Member</p>
+
+                    <p>
+                        A crafty soul with a love for gaming, reading,
+                        and bringing creativity wherever she goes.
+                        Sweet until you give her a reason not to be.
+                    </p>
+
+                    <a href="oncer.html" class="main-button">About Me</a>
+
+                </div>
+
+
+                <!-- POWER -->
+
+                <div class="member-card">
+
+                    <div class="member-portrait">
+                        <img src="images/power.png" alt="Power">
+                    </div>
+
+                    <h3>Power</h3>
+
+                    <p class="member-role">Family Member</p>
+
+                    <p>
+                        A certified presence in the family, professional husband,
+                        and occasional source of questionable decisions.
+                        Somehow keeps everyone entertained.
+                    </p>
+
+                    <a href="power.html" class="main-button">About Me</a>
+
+                </div>
+
+
+                <!-- S'MORES -->
+
+                <div class="member-card">
+
+                    <div class="member-portrait">
+                        <img src="images/smores.png" alt="S'mores">
+                    </div>
+
+                    <h3>S'mores</h3>
+
+                    <p class="member-role">Family Member</p>
+
+                    <p>
+                        A walking dose of sunshine, mischief, and questionable
+                        shenanigans. Never quite know what she is up to,
+                        but it's probably entertaining.
+                    </p>
+
+                    <a href="smores.html" class="main-button">About Me</a>
+
+                </div>
+
+
+                <!-- BIRB -->
+
+                <div class="member-card">
+
+                    <div class="member-portrait">
+                        <img src="images/birb.png" alt="Birb">
+                    </div>
+
+                    <h3>Birb</h3>
+
+                    <p class="member-role">Family Member</p>
+
+                    <p>
+                        Professional Birb, self-proclaimed Chaos Shepherd,
+                        most distinguished gentlebirb, and an absolute menace
+                        with impeccable taste. Humility is available as downloadable
+                        content. (Don't be shy, lemme bite)
+                    </p>
+
+                    <a href="birb.html" class="main-button">About Me</a>
+
+                </div>
+
+
+                <!-- SNOWY -->
+
+                <div class="member-card">
+
+                    <div class="member-portrait">
+                        <img src="images/snowy.png" alt="Snowy">
+                    </div>
+
+                    <h3>Snowy</h3>
+
+                    <p class="member-role">Family Member</p>
+
+                    <p>
+                        The family's resident kettle of personality, armed with
+                        creativity, charm, and enough sass to keep everyone on
+                        their toes. Sweetness is included, but so is the occasional hiss.
+                    </p>
+
+                    <a href="snowy.html" class="main-button">About Me</a>
+
+                </div>
+
+
+                <!-- KAZ -->
+
+                <div class="member-card">
+
+                    <div class="member-portrait">
+                        <img src="images/kaz.png" alt="Kaz">
+                    </div>
+
+                    <h3>Kaz</h3>
+
+                    <p class="member-role">Family Member</p>
+
+                    <p>
+                        A mysterious force of family shenanigans, questionable
+                        decisions, and unforgettable moments. May or may not
+                        be responsible for whatever just happened.
+                    </p>
+
+                    <a href="kaz.html" class="main-button">About Me</a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>✦ The Gilded Family ✦</p>
+
+        <p>United by friendship. Bound by family.</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+```
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meet the Family | The Gilded Family</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
