@@ -1,12 +1,299 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Snowy | The Gilded Family</title>
-    <meta name="description" content="Meet Snowy, a member of The Gilded Family.">
+    <meta name="description" content="Meet Snowy, a valued member of The Gilded Family.">
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =====================================
+           SNOWY'S PROFILE
+        ===================================== */
+
+        .snowy-page {
+            min-height: 100vh;
+            padding: 55px 24px 80px;
+            background:
+                radial-gradient(ellipse at 15% 15%, rgba(74, 43, 104, 0.35), transparent 45%),
+                radial-gradient(ellipse at 85% 85%, rgba(36, 17, 61, 0.55), transparent 45%);
+        }
+
+        .snowy-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .snowy-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .snowy-heading .section-label {
+            color: #ead49b;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .snowy-heading h1 {
+            color: #f6f3eb;
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            margin: 0 0 12px;
+            text-shadow: 0 0 25px rgba(197, 160, 89, 0.25);
+        }
+
+        .snowy-heading .subtitle {
+            color: #d8dce3;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+        }
+
+        .snowy-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* LEFT PROFILE CARD */
+
+        .snowy-sidebar {
+            background: linear-gradient(
+                155deg,
+                rgba(54, 25, 91, 0.85),
+                rgba(14, 10, 26, 0.96)
+            );
+            border: 1px solid rgba(197, 160, 89, 0.55);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .snowy-portrait {
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto 22px;
+            padding: 7px;
+            border: 2px solid #c5a059;
+            border-radius: 50%;
+            background: #15111d;
+            box-shadow:
+                0 0 0 5px rgba(197, 160, 89, 0.1),
+                0 0 30px rgba(74, 43, 104, 0.65);
+        }
+
+        .snowy-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .snowy-sidebar h2 {
+            color: #ead49b;
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            margin: 0 0 5px;
+        }
+
+        .snowy-sidebar .member-title {
+            color: #d8dce3;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .snowy-divider {
+            width: 70%;
+            height: 1px;
+            margin: 20px auto;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #c5a059,
+                transparent
+            );
+        }
+
+        /* LINKS */
+
+        .snowy-links-heading {
+            color: #ead49b;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .snowy-links {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .snowy-links a {
+            display: block;
+            padding: 12px 16px;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 9px;
+            color: #f6f3eb;
+            background: rgba(9, 7, 16, 0.55);
+            text-decoration: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            transition: 0.25s ease;
+        }
+
+        .snowy-links a:hover {
+            color: #ead49b;
+            border-color: #ead49b;
+            background: rgba(74, 43, 104, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(197, 160, 89, 0.12);
+        }
+
+        .snowy-links .sleepy-coven {
+            border-color: rgba(216, 220, 227, 0.55);
+            background: rgba(74, 43, 104, 0.4);
+        }
+
+        /* RIGHT CONTENT */
+
+        .snowy-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .snowy-panel {
+            background: linear-gradient(
+                145deg,
+                rgba(21, 17, 29, 0.96),
+                rgba(36, 17, 61, 0.8)
+            );
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+        }
+
+        .snowy-panel h2 {
+            color: #ead49b;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin: 0 0 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .snowy-panel p {
+            color: #d8dce3;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.22rem;
+            line-height: 1.85;
+            margin: 0;
+        }
+
+        .snowy-panel p + p {
+            margin-top: 16px;
+        }
+
+        .snowy-quote {
+            text-align: center;
+            padding: 22px;
+            color: #ead49b;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* BACK BUTTON */
+
+        .snowy-back {
+            display: flex;
+            justify-content: center;
+            margin-top: 38px;
+        }
+
+        .snowy-back a {
+            display: inline-block;
+            padding: 13px 26px;
+            color: #ead49b;
+            border: 1px solid #c5a059;
+            border-radius: 8px;
+            background: rgba(36, 17, 61, 0.65);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            transition: 0.25s ease;
+        }
+
+        .snowy-back a:hover {
+            color: #090710;
+            background: #ead49b;
+            box-shadow: 0 0 22px rgba(197, 160, 89, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* MOUSE-FOLLOWING CAT */
+
+        #snowy-cat {
+            position: fixed;
+            top: 0;
+            left: 0;
+            font-size: 30px;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: left 0.12s ease-out, top 0.12s ease-out;
+            filter: drop-shadow(0 0 6px rgba(197, 160, 89, 0.55));
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 760px) {
+            .snowy-page {
+                padding: 40px 16px 60px;
+            }
+
+            .snowy-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .snowy-sidebar {
+                max-width: 430px;
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .snowy-panel {
+                padding: 23px;
+            }
+
+            .snowy-panel p {
+                font-size: 1.12rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowy-links a,
+            .snowy-back a,
+            #snowy-cat {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -14,6 +301,7 @@
     <header>
         <nav class="navbar">
             <div class="logo">✦ The Gilded Family</div>
+
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="family.html">Meet the Family</a></li>
@@ -23,80 +311,122 @@
         </nav>
     </header>
 
-    <main>
-        <section class="profile">
+    <main class="snowy-page">
+        <div class="snowy-container">
 
-            <div class="profile-portrait">
-                <img src="images/snowy.png" alt="Snowy's portrait">
+            <div class="snowy-heading">
+                <p class="section-label">✦ MEMBER OF THE GILDED FAMILY ✦</p>
+                <h1>Snowy</h1>
+                <p class="subtitle">A valued part of our family.</p>
             </div>
 
-            <p class="section-label">MEMBER OF THE GILDED FAMILY</p>
+            <div class="snowy-layout">
 
-            <h1>Snowy</h1>
+                <!-- PROFILE PICTURE AND LINKS -->
 
-            <p class="profile-subtitle">
-                A valued part of our family.
-            </p>
+                <aside class="snowy-sidebar">
 
-            <div class="profile-content">
-                <h2>About Me</h2>
+                    <div class="snowy-portrait">
+                        <img src="images/snowy.png" alt="Snowy's portrait">
+                    </div>
 
-                <p>
-                    I'm Snowy, the family's resident kettle of personality! I'm a little crazy, a little feisty, and a whole lot of fun. Some might say I'm basically a cat in human form, and honestly, I can't argue with that. 
-                    I love making people laugh, being silly, joking around, and keeping everyone on their toes. I'm a big fan of reading and gaming, and I definitely have a soft spot for the people I look up to. 
-                    I might also have a tiny, completely reasonable, absolutely-not-an-obsession crush on S'mores... but that's a secret! Jokes aside, I love being there for my friends. I'm always happy to lend a helping hand, offer a listening ear, or just be someone you can talk to. 
-                    Even when life gets busy, I'll always try to make time for the people who need me. If you're having a rough day or just need someone by your side, you can count on me. Sweetness is included, but so is the occasional hiss!
-                </p>
+                    <h2>Snowy</h2>
+                    <p class="member-title">GILDED FAMILY MEMBER</p>
 
-                <h2>Find Snowy</h2>
+                    <div class="snowy-divider"></div>
 
-                <div class="profile-links">
-                    <a href="#" target="_blank" rel="noopener noreferrer">Twitch</a>
-                     <a href="https://discord.gg/g7ZNFYYcqK"
-                    class="main-button"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Join Sleepy Coven
-                     </a>
-                    <a href="#" target="_blank" rel="noopener noreferrer">Other Links</a>
+                    <h3 class="snowy-links-heading">Find Snowy</h3>
+
+                    <div class="snowy-links">
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            Twitch
+                        </a>
+
+                        <a
+                            href="https://discord.gg/g7ZNFYYcqK"
+                            class="sleepy-coven"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Join Sleepy Coven
+                        </a>
+
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            Other Links
+                        </a>
+                    </div>
+
+                </aside>
+
+                <!-- ABOUT SNOWY -->
+
+                <div class="snowy-content">
+
+                    <section class="snowy-panel">
+                        <h2>✧ About Me ✧</h2>
+
+                        <p>
+                            I'm Snowy, the family's resident kettle of personality!
+                            I'm a little crazy, a little feisty, and a whole lot of fun.
+                            Some might say I'm basically a cat in human form, and honestly,
+                            I can't argue with that.
+                        </p>
+
+                        <p>
+                            I love making people laugh, being silly, joking around, and
+                            keeping everyone on their toes. I'm a big fan of reading and
+                            gaming, and I definitely have a soft spot for the people I
+                            look up to.
+                        </p>
+
+                        <p>
+                            I might also have a tiny, completely reasonable,
+                            absolutely-not-an-obsession crush on S'mores... but that's
+                            a secret! Jokes aside, I love being there for my friends.
+                            I'm always happy to lend a helping hand, offer a listening
+                            ear, or just be someone you can talk to.
+                        </p>
+
+                        <p>
+                            Even when life gets busy, I'll always try to make time for
+                            the people who need me. If you're having a rough day or just
+                            need someone by your side, you can count on me. Sweetness is
+                            included, but so is the occasional hiss!
+                        </p>
+                    </section>
+
+                    <div class="snowy-quote">
+                        ✦ A little sweetness, a little sass, and a whole lot of Snowy. ✦
+                    </div>
+
                 </div>
+
             </div>
 
-            <a href="family.html" class="main-button">← Back to the Family</a>
+            <div class="snowy-back">
+                <a href="family.html">← Back to the Family</a>
+            </div>
 
-        </section>
+        </div>
     </main>
 
     <footer>
         <p>✦ The Gilded Family ✦</p>
         <p>Made with love, friendship, and a little magic.</p>
-        <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
     </footer>
-<!-- SNOWY'S MOUSE-FOLLOWING CAT -->
-<div id="snowy-cat">🐈</div>
 
-<style>
-    #snowy-cat {
-        position: fixed;
-        top: 0;
-        left: 0;
-        font-size: 32px;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        transition: left 0.12s ease-out, top 0.12s ease-out;
-        filter: drop-shadow(0 0 5px rgba(198, 164, 92, 0.5));
-    }
-</style>
+    <!-- SNOWY'S MOUSE-FOLLOWING CAT -->
 
-<script>
-    const snowyCat = document.getElementById("snowy-cat");
+    <div id="snowy-cat" aria-hidden="true">🐈</div>
 
-    document.addEventListener("mousemove", (event) => {
-        snowyCat.style.left = event.clientX + "px";
-        snowyCat.style.top = event.clientY + "px";
-    });
-</script>
+    <script>
+        const snowyCat = document.getElementById("snowy-cat");
+
+        document.addEventListener("mousemove", (event) => {
+            snowyCat.style.left = event.clientX + "px";
+            snowyCat.style.top = event.clientY + "px";
+        });
+    </script>
+
     <script src="script.js"></script>
 
 </body>
