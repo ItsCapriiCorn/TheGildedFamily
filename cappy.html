@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,94 +10,100 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        body {
+        /* =========================================
+           CAPPY — ENCHANTED ROYAL WOODLAND THEME
+        ========================================= */
+
+        :root {
+            --cappy-purple: #9b65d4;
+            --cappy-light-purple: #c59af5;
+            --cappy-deep-purple: #432361;
+            --cappy-green: #8fcf72;
+            --cappy-light-green: #b7ed91;
+            --cappy-gold: #d6bd79;
+            --cappy-text: #eee5f5;
+            --cappy-muted: #c9bed8;
+            --cappy-dark: #100d19;
+        }
+
+        .cappy-page {
+            min-height: 100vh;
+            padding: 55px 24px 80px;
             background:
                 radial-gradient(ellipse at 15% 15%, rgba(125, 40, 180, 0.22), transparent 45%),
                 radial-gradient(ellipse at 85% 75%, rgba(80, 180, 55, 0.14), transparent 45%),
-                linear-gradient(135deg, #100d19, #1b1428 55%, #0c1914);
+                linear-gradient(145deg, #100d19, #1b1428 55%, #0c1914);
         }
 
-        .profile {
-            position: relative;
-            overflow: hidden;
+        .cappy-container {
+            max-width: 1150px;
+            margin: 0 auto;
         }
 
-        .profile-portrait img {
-            border: 4px solid #9b65d4;
-            box-shadow:
-                0 0 18px rgba(155, 101, 212, 0.7),
-                0 0 35px rgba(100, 220, 80, 0.2);
+        /* PAGE HEADING */
+
+        .cappy-heading {
+            text-align: center;
+            margin-bottom: 38px;
         }
 
-        .section-label {
-            color: #b99ae8;
+        .cappy-ornament {
+            color: var(--cappy-light-green);
+            font-size: 1.6rem;
+            letter-spacing: 12px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(139, 230, 91, 0.35);
+        }
+
+        .cappy-heading .section-label {
+            color: var(--cappy-light-purple);
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
             letter-spacing: 4px;
         }
 
-        .profile h1 {
-            color: #c59af5;
+        .cappy-heading h1 {
+            color: var(--cappy-light-purple);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            margin: 12px 0;
             text-shadow:
                 0 0 12px rgba(155, 101, 212, 0.7),
                 0 0 25px rgba(100, 220, 80, 0.2);
         }
 
-        .profile-subtitle {
-            color: #a9d68e;
+        .cappy-heading .subtitle {
+            color: var(--cappy-light-green);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
         }
 
-        .profile-content {
-            background: rgba(15, 13, 25, 0.9);
-            border: 1px solid rgba(155, 101, 212, 0.45);
-            border-radius: 16px;
-            box-shadow: 0 0 28px rgba(100, 220, 80, 0.08);
-        }
+        /* MAGIC BANNER */
 
-        .profile-content h2 {
-            color: #b98be8;
-            border-bottom: 1px solid rgba(155, 101, 212, 0.4);
-            padding-bottom: 8px;
-        }
-
-        .profile-content p {
-            color: #eee5f5;
-        }
-
-        .profile-links a,
-        .main-button {
-            background: linear-gradient(135deg, #60358d, #294b38);
-            color: #fff;
-            border: 1px solid #a77ad6;
-            box-shadow: 0 0 12px rgba(155, 101, 212, 0.2);
-            transition: 0.3s ease;
-        }
-
-        .profile-links a:hover,
-        .main-button:hover {
-            background: linear-gradient(135deg, #8a50bd, #477a45);
-            box-shadow: 0 0 22px rgba(155, 101, 212, 0.55);
-            transform: translateY(-3px);
-        }
-
-        .magic-banner {
-            max-width: 850px;
-            margin: 25px auto;
-            padding: 25px 15px;
+        .cappy-banner {
+            margin: 0 auto 35px;
+            padding: 24px 18px;
+            background: linear-gradient(
+                135deg,
+                rgba(80, 40, 110, 0.4),
+                rgba(15, 30, 20, 0.85)
+            );
             border: 1px solid rgba(155, 101, 212, 0.5);
             border-radius: 15px;
-            background:
-                linear-gradient(135deg, rgba(80, 40, 110, 0.35), rgba(15, 30, 20, 0.8));
             text-align: center;
-            color: #c8a9ef;
             box-shadow: 0 0 25px rgba(100, 220, 80, 0.08);
         }
 
-        .magic-banner h2 {
-            color: #b98be8;
+        .cappy-banner h2 {
+            color: var(--cappy-light-purple);
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
             letter-spacing: 3px;
-            margin-bottom: 10px;
+            margin: 0 0 14px;
         }
 
-        .magic-symbols {
+        .cappy-banner-symbols {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
@@ -107,19 +112,232 @@
             font-size: 29px;
         }
 
-        .magic-symbols span {
-            filter: drop-shadow(0 0 8px rgba(130, 220, 100, 0.7));
+        .cappy-banner-symbols span {
+            filter: drop-shadow(0 0 8px rgba(130, 220, 100, 0.5));
         }
 
-        .magic-tagline {
-            color: #a9d68e;
+        .cappy-banner .magic-tagline {
+            color: var(--cappy-light-green);
             letter-spacing: 2px;
-            font-size: 13px;
+            font-size: 0.75rem;
         }
 
-        footer {
-            border-top: 1px solid rgba(155, 101, 212, 0.35);
+        /* MAIN LAYOUT */
+
+        .cappy-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+            gap: 30px;
+            align-items: start;
         }
+
+        /* PROFILE SIDEBAR */
+
+        .cappy-sidebar {
+            background: linear-gradient(
+                150deg,
+                rgba(38, 24, 55, 0.97),
+                rgba(15, 13, 25, 0.97)
+            );
+            border: 1px solid rgba(155, 101, 212, 0.65);
+            border-radius: 16px;
+            padding: 26px;
+            text-align: center;
+            box-shadow:
+                0 0 25px rgba(155, 101, 212, 0.15),
+                0 0 25px rgba(100, 220, 80, 0.07),
+                0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .cappy-portrait {
+            width: 100%;
+            max-width: 255px;
+            aspect-ratio: 1 / 1;
+            padding: 7px;
+            margin: 0 auto 22px;
+            border: 2px solid var(--cappy-purple);
+            border-radius: 50%;
+            background: var(--cappy-dark);
+            box-shadow:
+                0 0 20px rgba(155, 101, 212, 0.5),
+                0 0 25px rgba(100, 220, 80, 0.15);
+        }
+
+        .cappy-portrait img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .cappy-sidebar h2 {
+            color: var(--cappy-light-purple);
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            margin: 0 0 7px;
+        }
+
+        .cappy-sidebar .member-role {
+            color: var(--cappy-light-green);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .cappy-divider {
+            width: 75%;
+            height: 1px;
+            margin: 22px auto;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--cappy-purple),
+                var(--cappy-green),
+                var(--cappy-purple),
+                transparent
+            );
+        }
+
+        /* SOCIAL LINKS */
+
+        .cappy-links-title {
+            color: var(--cappy-light-purple);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .cappy-links {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .cappy-links a {
+            display: block;
+            padding: 12px 15px;
+            color: #f2e9ff;
+            background: linear-gradient(
+                135deg,
+                rgba(96, 53, 141, 0.5),
+                rgba(41, 75, 56, 0.35)
+            );
+            border: 1px solid rgba(167, 122, 214, 0.7);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.25s ease;
+        }
+
+        .cappy-links a:hover {
+            background: linear-gradient(135deg, #8a50bd, #477a45);
+            box-shadow: 0 0 20px rgba(155, 101, 212, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* RIGHT CONTENT */
+
+        .cappy-content {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .cappy-panel {
+            padding: 28px;
+            background: rgba(15, 13, 25, 0.91);
+            border: 1px solid rgba(155, 101, 212, 0.45);
+            border-radius: 14px;
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25),
+                0 0 20px rgba(100, 220, 80, 0.06);
+        }
+
+        .cappy-panel h2 {
+            color: var(--cappy-light-purple);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin: 0 0 17px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid rgba(155, 101, 212, 0.4);
+        }
+
+        .cappy-panel p {
+            color: var(--cappy-text);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin: 0 0 14px;
+        }
+
+        .cappy-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .cappy-panel strong {
+            color: var(--cappy-light-green);
+        }
+
+        /* FAMILY PANEL */
+
+        .cappy-family-panel {
+            background: linear-gradient(
+                145deg,
+                rgba(45, 26, 65, 0.92),
+                rgba(15, 30, 20, 0.92)
+            );
+            border-color: rgba(143, 207, 114, 0.4);
+        }
+
+        .cappy-family-panel h2 {
+            color: var(--cappy-light-green);
+            border-bottom-color: rgba(143, 207, 114, 0.35);
+        }
+
+        /* TAGLINE */
+
+        .cappy-tagline {
+            text-align: center;
+            color: var(--cappy-light-green);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            letter-spacing: 2px;
+            line-height: 1.9;
+            padding: 15px 10px;
+        }
+
+        /* BACK BUTTON */
+
+        .cappy-back {
+            display: flex;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .cappy-back a {
+            display: inline-block;
+            padding: 13px 26px;
+            color: white;
+            background: linear-gradient(135deg, #60358d, #294b38);
+            border: 1px solid #a77ad6;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            transition: 0.25s ease;
+        }
+
+        .cappy-back a:hover {
+            background: linear-gradient(135deg, #8a50bd, #477a45);
+            box-shadow: 0 0 22px rgba(155, 101, 212, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* MOUSE-FOLLOWING MAGIC */
 
         #cappy-magic {
             position: fixed;
@@ -127,43 +345,76 @@
             left: 0;
             font-size: 30px;
             pointer-events: none;
-            z-index: 9999;
+            z-index: 99999;
             transform: translate(-50%, -50%);
             transition: left 0.12s ease-out, top 0.12s ease-out;
-            filter: drop-shadow(0 0 8px #9b65d4);
+            filter: drop-shadow(0 0 8px var(--cappy-purple));
         }
+
+        /* FLOATING SPARKLES */
 
         .magic-sparkle {
             position: fixed;
             pointer-events: none;
-            z-index: 1;
-            color: #a5ec70;
+            z-index: 2;
+            color: var(--cappy-light-green);
             text-shadow: 0 0 12px #8be65b;
-            animation: sparkleFloat 5s ease-out forwards;
+            animation: cappySparkleFloat 5s ease-out forwards;
         }
 
-        @keyframes sparkleFloat {
+        @keyframes cappySparkleFloat {
             0% {
                 opacity: 0;
                 transform: translateY(0) scale(0.5) rotate(0deg);
             }
+
             20% {
                 opacity: 0.9;
             }
+
             100% {
                 opacity: 0;
                 transform: translateY(-85px) scale(1.4) rotate(120deg);
             }
         }
 
+        /* RESPONSIVE */
+
+        @media (max-width: 760px) {
+            .cappy-page {
+                padding: 40px 16px 60px;
+            }
+
+            .cappy-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cappy-sidebar {
+                width: 100%;
+                max-width: 430px;
+                margin: 0 auto;
+            }
+
+            .cappy-panel {
+                padding: 22px;
+            }
+        }
+
         @media (max-width: 600px) {
-            .magic-banner h2 {
+            .cappy-banner h2 {
                 font-size: 18px;
                 letter-spacing: 1px;
             }
 
-            .magic-tagline {
+            .cappy-banner .magic-tagline {
                 font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cappy-links a,
+            .cappy-back a {
+                transition: none;
             }
         }
     </style>
@@ -172,9 +423,11 @@
 <body>
 
     <!-- NAVIGATION -->
+
     <header>
         <nav class="navbar">
             <div class="logo">✦ The Gilded Family</div>
+
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="family.html">Meet the Family</a></li>
@@ -184,26 +437,37 @@
         </nav>
     </header>
 
-    <!-- CAPPY PROFILE -->
-    <main>
-        <section class="profile">
+    <main class="cappy-page">
 
-            <div class="profile-portrait">
-                <img src="images/cappy.png" alt="Cappy's portrait">
+        <div class="cappy-container">
+
+            <!-- PAGE HEADING -->
+
+            <div class="cappy-heading">
+
+                <div class="cappy-ornament">
+                    ✦ 🐐 ✧ 🌙 ✦
+                </div>
+
+                <p class="section-label">
+                    FOUNDER & KEEPER OF THE GILDED FAMILY
+                </p>
+
+                <h1>Cappy</h1>
+
+                <p class="subtitle">
+                    A little magic, a little mischief, and a forest full of friends.
+                </p>
+
             </div>
 
-            <p class="section-label">FOUNDER & KEEPER OF THE GILDED FAMILY</p>
+            <!-- ENCHANTED REALM BANNER -->
 
-            <h1>Cappy</h1>
+            <section class="cappy-banner">
 
-            <p class="profile-subtitle">
-                A little magic, a little mischief, and a forest full of friends.
-            </p>
-
-            <div class="magic-banner">
                 <h2>✦ WELCOME TO CAPPY'S ENCHANTED REALM ✦</h2>
 
-                <div class="magic-symbols">
+                <div class="cappy-banner-symbols">
                     <span>🐐</span>
                     <span>🌙</span>
                     <span>💜</span>
@@ -214,96 +478,151 @@
                 <p class="magic-tagline">
                     CREATOR • STREAMER • FOREST KEEPER • PROFESSIONAL IDEA COLLECTOR
                 </p>
-            </div>
 
-            <div class="profile-content">
+            </section>
 
-                <h2>About Cappy</h2>
+            <div class="cappy-layout">
 
-                <p>
-                    Hey there! I'm Cappy, the founder and keeper of The
-                    Gilded Family. I'm a creative soul with a head full
-                    of ideas, a love for all things magical, and a
-                    tendency to turn one little project into an entire
-                    adventure.
+                <!-- PORTRAIT AND LINKS -->
 
-                    I created The Gilded Family as a place where friends
-                    can come together, make memories, laugh, game, and
-                    feel like they belong. What started as a little
-                    community grew into a family, and that family means
-                    the world to me.
+                <aside class="cappy-sidebar">
 
-                    Whether I'm creating something new, working on a
-                    project, streaming, or spending time with my favorite
-                    people, there's usually a little magic and a lot of
-                    enthusiasm involved.
-                </p>
+                    <div class="cappy-portrait">
+                        <img src="images/cappy.png" alt="Cappy's portrait">
+                    </div>
 
-                <h2>Personality & Interests</h2>
+                    <h2>Cappy</h2>
 
-                <p>
-                    I'm a variety streamer, VTuber, and PNGtuber who
-                    loves sharing games, laughs, and adventures with
-                    friends. You can find me streaming as
-                    <strong>ItsCapriiCorn</strong>!
+                    <p class="member-role">
+                        FOUNDER & KEEPER
+                    </p>
 
-                    I love creativity, fantasy worlds, gothic woodland
-                    aesthetics, character creation, gaming, and bringing
-                    ideas to life. I'm happiest when I'm making
-                    something, building something, or finding a new
-                    way to make an ordinary day a little more magical.
-                </p>
+                    <div class="cappy-divider"></div>
 
-                <h2>The Gilded Family</h2>
+                    <h3 class="cappy-links-title">
+                        Find Cappy
+                    </h3>
 
-                <p>
-                    The Gilded Family isn't just a community. It's a
-                    home built from friendship, memories, inside jokes,
-                    adventures, and the people who make it special.
+                    <div class="cappy-links">
 
-                    Everyone brings something different to our little
-                    corner of the forest, and I wouldn't have it any
-                    other way. There's always room for another friend
-                    around the fire.
-                </p>
+                        <a href="https://www.twitch.tv/itscapriicorn"
+                           target="_blank" rel="noopener noreferrer">
+                            Twitch — ItsCapriiCorn
+                        </a>
 
-                <h2>Find Cappy</h2>
+                        <a href="https://discord.gg/uCS2rGNZGP"
+                           target="_blank" rel="noopener noreferrer">
+                            Join The Gilded Family
+                        </a>
 
-                <div class="profile-links">
-                    <a href="https://www.twitch.tv/itscapriicorn"
-                       target="_blank" rel="noopener noreferrer">
-                        Twitch
-                    </a>
+                        <a href="https://linktr.ee/VRCappy"
+                           target="_blank" rel="noopener noreferrer">
+                            Other Links
+                        </a>
 
-                    <a href="https://discord.gg/uCS2rGNZGP"
-                       target="_blank" rel="noopener noreferrer">
-                        Join The Gilded Family
-                    </a>
+                    </div>
 
-                    <a href="https://linktr.ee/VRCappy"
-                       target="_blank" rel="noopener noreferrer">
-                        Other Links
-                    </a>
+                </aside>
+
+                <!-- PROFILE INFORMATION -->
+
+                <div class="cappy-content">
+
+                    <section class="cappy-panel">
+
+                        <h2>About Cappy</h2>
+
+                        <p>
+                            Hey there! I'm Cappy, the founder and keeper of The
+                            Gilded Family. I'm a creative soul with a head full
+                            of ideas, a love for all things magical, and a
+                            tendency to turn one little project into an entire
+                            adventure.
+                        </p>
+
+                        <p>
+                            I created The Gilded Family as a place where friends
+                            can come together, make memories, laugh, game, and
+                            feel like they belong. What started as a little
+                            community grew into a family, and that family means
+                            the world to me.
+                        </p>
+
+                        <p>
+                            Whether I'm creating something new, working on a
+                            project, streaming, or spending time with my favorite
+                            people, there's usually a little magic and a lot of
+                            enthusiasm involved.
+                        </p>
+
+                    </section>
+
+                    <section class="cappy-panel">
+
+                        <h2>Personality & Interests</h2>
+
+                        <p>
+                            I'm a variety streamer, VTuber, and PNGtuber who
+                            loves sharing games, laughs, and adventures with
+                            friends. You can find me streaming as
+                            <strong>ItsCapriiCorn</strong>!
+                        </p>
+
+                        <p>
+                            I love creativity, fantasy worlds, gothic woodland
+                            aesthetics, character creation, gaming, and bringing
+                            ideas to life. I'm happiest when I'm making
+                            something, building something, or finding a new
+                            way to make an ordinary day a little more magical.
+                        </p>
+
+                    </section>
+
+                    <section class="cappy-panel cappy-family-panel">
+
+                        <h2>The Gilded Family</h2>
+
+                        <p>
+                            The Gilded Family isn't just a community. It's a
+                            home built from friendship, memories, inside jokes,
+                            adventures, and the people who make it special.
+                        </p>
+
+                        <p>
+                            Everyone brings something different to our little
+                            corner of the forest, and I wouldn't have it any
+                            other way. There's always room for another friend
+                            around the fire.
+                        </p>
+
+                    </section>
+
+                    <div class="cappy-tagline">
+                        ✦ UNITED BY FRIENDSHIP. BOUND BY LEGACY. ✦
+                    </div>
+
                 </div>
 
             </div>
 
-            <a href="family.html" class="main-button">← Back to the Family</a>
+            <div class="cappy-back">
+                <a href="family.html">
+                    ← Back to the Family
+                </a>
+            </div>
 
-        </section>
+        </div>
+
     </main>
 
-    <!-- FOOTER -->
     <footer>
         <p>✦ The Gilded Family ✦</p>
         <p>Made with love, friendship, and a little magic.</p>
-        <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
     </footer>
 
     <!-- CAPPY'S MAGICAL MOUSE FOLLOWER -->
-    <div id="cappy-magic">✨</div>
 
-    <script src="script.js"></script>
+    <div id="cappy-magic" aria-hidden="true">✨</div>
 
     <script>
         const cappyMagic = document.getElementById("cappy-magic");
@@ -313,13 +632,16 @@
             cappyMagic.style.top = event.clientY + "px";
         });
 
-        // Enchanted forest sparkles
+        // ENCHANTED FOREST SPARKLES
+
         const sparkleSymbols = ["✧", "✨", "✦", "☽", "❈"];
 
         setInterval(() => {
+
             const sparkle = document.createElement("div");
 
             sparkle.className = "magic-sparkle";
+
             sparkle.textContent =
                 sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
 
@@ -332,8 +654,11 @@
             setTimeout(() => {
                 sparkle.remove();
             }, 5000);
+
         }, 1000);
     </script>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
