@@ -115,10 +115,10 @@ filterButtons.forEach(button => {
 
 document.addEventListener("mousemove", function (event) {
 
-    const sparkle = document.createElement("div");
+    const sparkle = document.createElement("span");
 
     sparkle.className = "cursor-sparkle";
-    sparkle.textContent = "✦";
+    sparkle.textContent = ["✦", "♡", "✧"][Math.floor(Math.random() * 3)];
 
     sparkle.style.left = event.clientX + "px";
     sparkle.style.top = event.clientY + "px";
