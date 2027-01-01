@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,144 +10,304 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* KAZ'S GALACTIC GOTHAM THEME */
+        /* =========================================
+           KAZ — GALACTIC GOTHAM THEME
+        ========================================= */
 
-        body {
+        :root {
+            --kaz-gold: #e5c76c;
+            --kaz-pale: #f1d58d;
+            --kaz-blue: #5599e6;
+            --kaz-light-blue: #a9c8ed;
+            --kaz-text: #e0e4ed;
+            --kaz-dark: #090c13;
+            --kaz-panel: #1d222d;
+        }
+
+        .kaz-page {
+            min-height: 100vh;
+            padding: 55px 24px 80px;
             background:
                 radial-gradient(ellipse at 50% 15%, rgba(30, 75, 135, 0.2), transparent 40%),
                 radial-gradient(circle at 10% 80%, rgba(198, 164, 92, 0.12), transparent 35%),
-                #090c13;
-            position: relative;
+                var(--kaz-dark);
         }
 
-        .kaz-profile {
-            position: relative;
-            max-width: 950px;
-            margin: 60px auto;
-            padding: 50px 35px;
-            background:
-                linear-gradient(145deg, rgba(29, 34, 45, 0.98), rgba(9, 12, 19, 0.98));
-            border: 2px solid #b99b50;
-            border-radius: 12px;
-            box-shadow:
-                0 0 30px rgba(36, 91, 165, 0.2),
-                0 0 45px rgba(198, 164, 92, 0.12);
-            overflow: hidden;
+        .kaz-container {
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
-        .kaz-profile::before {
-            content: "✦ ★ ✧ ★ ✦";
-            display: block;
+        /* PAGE HEADING */
+
+        .kaz-heading {
             text-align: center;
-            color: #e5c76c;
-            letter-spacing: 15px;
-            font-size: 20px;
-            margin-bottom: 25px;
+            margin-bottom: 38px;
         }
 
-        .kaz-profile .profile-portrait img {
-            border: 4px solid #c6a45c;
-            box-shadow:
-                0 0 20px rgba(198, 164, 92, 0.3),
-                0 0 25px rgba(44, 115, 200, 0.2);
+        .kaz-ornament {
+            color: var(--kaz-gold);
+            font-size: 1.5rem;
+            letter-spacing: 12px;
+            margin-bottom: 15px;
         }
 
-        .kaz-profile .section-label {
-            color: #e5c76c;
+        .kaz-heading .section-label {
+            color: var(--kaz-gold);
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
             letter-spacing: 4px;
         }
 
-        .kaz-profile h1 {
-            color: #f1d58d;
+        .kaz-heading h1 {
+            color: var(--kaz-pale);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            margin: 12px 0;
             text-shadow:
                 0 0 12px rgba(198, 164, 92, 0.4),
                 0 0 25px rgba(44, 115, 200, 0.25);
         }
 
-        .kaz-profile .profile-subtitle {
-            color: #a9c8ed;
+        .kaz-heading .subtitle {
+            color: var(--kaz-light-blue);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
             font-style: italic;
         }
 
-        .kaz-profile .profile-content {
-            margin-top: 40px;
-            padding: 30px;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(198, 164, 92, 0.4);
-            border-radius: 10px;
+        /* MAIN LAYOUT */
+
+        .kaz-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+            gap: 30px;
+            align-items: start;
         }
 
-        .kaz-profile h2 {
-            color: #e5c76c;
-            border-bottom: 1px solid rgba(198, 164, 92, 0.4);
-            padding-bottom: 10px;
-        }
+        /* PROFILE SIDEBAR */
 
-        .kaz-profile p {
-            color: #e0e4ed;
-        }
-
-        .kaz-profile .profile-links a {
-            display: inline-block;
-            color: #e5c76c;
-            border: 1px solid #b99b50;
-            padding: 10px 18px;
-            margin: 6px;
-            border-radius: 5px;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .kaz-profile .profile-links a:hover {
-            background: #c6a45c;
-            color: #090c13;
-            box-shadow: 0 0 15px rgba(198, 164, 92, 0.5);
-        }
-
-        .kaz-profile .main-button {
-            display: inline-block;
-            margin-top: 30px;
-            background: #263e62;
-            color: #f1d58d;
-            border: 1px solid #c6a45c;
-        }
-
-        .kaz-profile .main-button:hover {
-            background: #c6a45c;
-            color: #090c13;
-        }
-
-        /* GALACTIC DECORATIONS */
-
-        .kaz-decor {
+        .kaz-sidebar {
+            background: linear-gradient(
+                145deg,
+                rgba(29, 34, 45, 0.98),
+                rgba(9, 12, 19, 0.98)
+            );
+            border: 1px solid rgba(185, 155, 80, 0.75);
+            border-radius: 16px;
+            padding: 26px;
             text-align: center;
-            font-size: 25px;
-            letter-spacing: 12px;
-            margin: 25px 0;
-            color: #e5c76c;
+            box-shadow:
+                0 0 25px rgba(36, 91, 165, 0.18),
+                0 12px 35px rgba(0, 0, 0, 0.35);
         }
 
-        .kaz-tagline {
-            text-align: center;
-            color: #a9c8ed;
-            font-style: italic;
-            letter-spacing: 3px;
-            margin-top: 30px;
-            font-size: 13px;
+        .kaz-portrait {
+            width: 100%;
+            max-width: 255px;
+            aspect-ratio: 1 / 1;
+            padding: 7px;
+            margin: 0 auto 22px;
+            border: 2px solid var(--kaz-gold);
+            border-radius: 50%;
+            background: var(--kaz-dark);
+            box-shadow:
+                0 0 20px rgba(198, 164, 92, 0.3),
+                0 0 25px rgba(44, 115, 200, 0.2);
+        }
+
+        .kaz-portrait img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .kaz-sidebar h2 {
+            color: var(--kaz-pale);
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            margin: 0 0 7px;
+        }
+
+        .kaz-sidebar .member-role {
+            color: var(--kaz-light-blue);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin: 0;
         }
 
         .kaz-divider {
-            height: 2px;
-            width: 65%;
-            margin: 30px auto;
+            width: 75%;
+            height: 1px;
+            margin: 22px auto;
             background: linear-gradient(
                 90deg,
                 transparent,
-                #c6a45c,
-                #5599e6,
-                #c6a45c,
+                var(--kaz-gold),
+                var(--kaz-blue),
+                var(--kaz-gold),
                 transparent
             );
+        }
+
+        /* SOCIAL LINKS */
+
+        .kaz-links-title {
+            color: var(--kaz-gold);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .kaz-links {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .kaz-links a {
+            display: block;
+            padding: 12px 15px;
+            color: var(--kaz-pale);
+            background: rgba(38, 62, 98, 0.3);
+            border: 1px solid rgba(185, 155, 80, 0.65);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.25s ease;
+        }
+
+        .kaz-links a:hover {
+            color: var(--kaz-dark);
+            background: var(--kaz-gold);
+            box-shadow: 0 0 16px rgba(198, 164, 92, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* RIGHT CONTENT */
+
+        .kaz-content {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .kaz-panel {
+            padding: 28px;
+            background: linear-gradient(
+                145deg,
+                rgba(29, 34, 45, 0.98),
+                rgba(9, 12, 19, 0.98)
+            );
+            border: 1px solid rgba(198, 164, 92, 0.4);
+            border-radius: 14px;
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25),
+                0 0 18px rgba(44, 115, 200, 0.06);
+        }
+
+        .kaz-panel h2 {
+            color: var(--kaz-gold);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin: 0 0 17px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid rgba(198, 164, 92, 0.35);
+        }
+
+        .kaz-panel p {
+            color: var(--kaz-text);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* PERSONALITY AND INTERESTS */
+
+        .kaz-interests {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .kaz-interest {
+            padding: 16px;
+            background: rgba(44, 115, 200, 0.08);
+            border: 1px solid rgba(85, 153, 230, 0.3);
+            border-radius: 10px;
+        }
+
+        .kaz-interest h3 {
+            color: var(--kaz-pale);
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            margin: 0 0 7px;
+        }
+
+        .kaz-interest p {
+            color: var(--kaz-light-blue);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* GALACTIC TAGLINE */
+
+        .kaz-tagline {
+            text-align: center;
+            color: var(--kaz-light-blue);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            letter-spacing: 2px;
+            line-height: 1.9;
+            padding: 18px 10px;
+        }
+
+        /* BACK BUTTON */
+
+        .kaz-back {
+            display: flex;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .kaz-back a {
+            display: inline-block;
+            padding: 13px 26px;
+            color: var(--kaz-pale);
+            background: rgba(38, 62, 98, 0.35);
+            border: 1px solid var(--kaz-gold);
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            transition: 0.25s ease;
+        }
+
+        .kaz-back a:hover {
+            color: var(--kaz-dark);
+            background: var(--kaz-gold);
+            box-shadow: 0 0 18px rgba(198, 164, 92, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* MOUSE-FOLLOWING DOG */
+
+        #kaz-dog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            font-size: 36px;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: left 0.15s ease-out, top 0.15s ease-out;
+            filter: drop-shadow(0 0 9px rgba(234, 190, 90, 0.8));
         }
 
         /* FLOATING GALACTIC STARS */
@@ -156,12 +315,12 @@
         .kaz-star {
             position: fixed;
             pointer-events: none;
-            z-index: 1;
-            color: #e5c76c;
-            animation: starDrift 5s ease-out forwards;
+            z-index: 2;
+            color: var(--kaz-gold);
+            animation: kazStarDrift 5s ease-out forwards;
         }
 
-        @keyframes starDrift {
+        @keyframes kazStarDrift {
             0% {
                 opacity: 0;
                 transform: translateY(0) scale(0.4) rotate(0deg);
@@ -177,28 +336,43 @@
             }
         }
 
-        /* GOLDEN DOG COMPANION */
+        /* RESPONSIVE */
 
-        #kaz-dog {
-            position: fixed;
-            top: 0;
-            left: 0;
-            font-size: 38px;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: left 0.15s ease-out, top 0.15s ease-out;
-            filter: drop-shadow(0 0 9px rgba(234, 190, 90, 0.8));
-        }
-
-        @media (max-width: 600px) {
-            .kaz-profile {
-                margin: 25px 12px;
-                padding: 30px 18px;
+        @media (max-width: 760px) {
+            .kaz-page {
+                padding: 40px 16px 60px;
             }
 
-            .kaz-profile .profile-content {
-                padding: 20px;
+            .kaz-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .kaz-sidebar {
+                width: 100%;
+                max-width: 430px;
+                margin: 0 auto;
+            }
+
+            .kaz-panel {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .kaz-interests {
+                grid-template-columns: 1fr;
+            }
+
+            .kaz-heading .subtitle {
+                font-size: 1.15rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .kaz-links a,
+            .kaz-back a,
+            #kaz-dog {
+                transition: none;
             }
         }
     </style>
@@ -206,9 +380,12 @@
 
 <body>
 
+    <!-- NAVIGATION -->
+
     <header>
         <nav class="navbar">
             <div class="logo">✦ The Gilded Family</div>
+
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="family.html">Meet the Family</a></li>
@@ -218,80 +395,124 @@
         </nav>
     </header>
 
-    <main>
+    <main class="kaz-page">
 
-        <section class="profile kaz-profile">
+        <div class="kaz-container">
 
-            <div class="kaz-decor">🌌 ✦ 🦇 ✦ 🌌</div>
+            <!-- PAGE HEADING -->
 
-            <div class="profile-portrait">
-                <img src="images/kaz.png" alt="Kaz's portrait">
+            <div class="kaz-heading">
+
+                <div class="kaz-ornament">
+                    🌌 ✦ 🦇 ✦ 🌌
+                </div>
+
+                <p class="section-label">
+                    MEMBER OF THE GILDED FAMILY
+                </p>
+
+                <h1>Kaz</h1>
+
+                <p class="subtitle">
+                    A mysterious force from a galaxy far, far away.
+                </p>
+
             </div>
 
-            <p class="section-label">
-                ✦ MEMBER OF THE GILDED FAMILY ✦
-            </p>
+            <div class="kaz-layout">
 
-            <h1>Kaz</h1>
+                <!-- PORTRAIT AND LINKS -->
 
-            <p class="profile-subtitle">
-                A mysterious force from a galaxy far, far away.
-            </p>
+                <aside class="kaz-sidebar">
 
-            <div class="kaz-divider"></div>
+                    <div class="kaz-portrait">
+                        <img src="images/kaz.png" alt="Kaz's portrait">
+                    </div>
 
-            <div class="kaz-decor">⚔️ ✧ 🦇 ✧ 🐕</div>
+                    <h2>Kaz</h2>
 
-            <div class="profile-content">
+                    <p class="member-role">
+                        GILDED FAMILY MEMBER
+                    </p>
 
-                <h2>🌠 About Kaz</h2>
+                    <div class="kaz-divider"></div>
 
-                <p>
-                    Kaz is a valued member of The Gilded Family.
-                    More about Kaz's story coming soon!
-                </p>
+                    <h3 class="kaz-links-title">
+                        Find Kaz
+                    </h3>
 
-                <h2>🦾 Personality & Interests</h2>
+                    <div class="kaz-links">
 
-                <p>
-                    Kaz's personality, hobbies, and interests
-                    will be added here soon.
-                </p>
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            Twitch
+                        </a>
 
-                <h2>🦇 Find Kaz</h2>
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            Discord
+                        </a>
 
-                <div class="profile-links">
-                    <a href="#" target="_blank" rel="noopener noreferrer">Twitch</a>
-                    <a href="#" target="_blank" rel="noopener noreferrer">Discord</a>
-                    <a href="#" target="_blank" rel="noopener noreferrer">Other Links</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            Other Links
+                        </a>
+
+                    </div>
+
+                </aside>
+
+                <!-- PROFILE INFORMATION -->
+
+                <div class="kaz-content">
+
+                    <section class="kaz-panel">
+
+                        <h2>🌠 About Kaz</h2>
+
+                        <p>
+                            Kaz is a valued member of The Gilded Family.
+                            More about Kaz's story coming soon!
+                        </p>
+
+                    </section>
+
+                    <section class="kaz-panel">
+
+                        <h2>🦾 Personality & Interests</h2>
+
+                        <p>
+                            Kaz's personality, hobbies, and interests
+                            will be added here soon.
+                        </p>
+
+                    </section>
+
+                    <div class="kaz-tagline">
+                        THE FORCE IS STRONG WITH THIS ONE.
+                        <br>
+                        ✦ PROTECTOR OF GOTHAM. MASTER OF THE CLAWS. ✦
+                    </div>
+
                 </div>
 
             </div>
 
-            <div class="kaz-divider"></div>
-
-            <div class="kaz-tagline">
-                THE FORCE IS STRONG WITH THIS ONE.
-                <br>
-                ✦ PROTECTOR OF GOTHAM. MASTER OF THE CLAWS. ✦
+            <div class="kaz-back">
+                <a href="family.html">
+                    ← Back to the Family
+                </a>
             </div>
 
-            <a href="family.html" class="main-button">
-                ← Back to the Family
-            </a>
-
-        </section>
+        </div>
 
     </main>
 
     <footer>
         <p>✦ The Gilded Family ✦</p>
         <p>Made with love, friendship, and a little magic.</p>
-        <p>© <span id="year"></span> The Gilded Family. All rights reserved.</p>
     </footer>
 
     <!-- KAZ'S MOUSE-FOLLOWING GOLDEN DOG -->
-    <div id="kaz-dog">🐕</div>
+
+    <div id="kaz-dog" aria-hidden="true">🐕</div>
 
     <script>
         const kazDog = document.getElementById("kaz-dog");
@@ -302,10 +523,13 @@
         });
 
         // FLOATING GALACTIC STARS
+
         setInterval(() => {
+
             const star = document.createElement("div");
 
             star.className = "kaz-star";
+
             star.textContent = ["✦", "✧", "★", "⋆"][
                 Math.floor(Math.random() * 4)
             ];
@@ -317,7 +541,8 @@
             document.body.appendChild(star);
 
             setTimeout(() => star.remove(), 5000);
-        }, 1000);
+
+        }, 1200);
     </script>
 
     <script src="script.js"></script>
