@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +12,7 @@
 
     <style>
         /* ========================================
-           FULL PAGE PINK TO PURPLE BACKGROUND
+           POWER — PINK TO PURPLE GARAGE
         ======================================== */
 
         html {
@@ -22,43 +23,40 @@
         body {
             min-height: 100vh;
             margin: 0;
-            background:
-                linear-gradient(
-                    180deg,
-                    #a82d78 0%,
-                    #842b79 22%,
-                    #64266f 45%,
-                    #462263 70%,
-                    #24113d 100%
-                );
+            background: linear-gradient(
+                180deg,
+                #a82d78 0%,
+                #842b79 22%,
+                #64266f 45%,
+                #462263 70%,
+                #24113d 100%
+            );
             background-repeat: no-repeat;
-            background-size: 100% 100%;
+            background-size: cover;
             background-attachment: fixed;
         }
 
         /* ========================================
-           PROFILE LAYOUT
+           PROFILE HEADER
         ======================================== */
 
-        .profile {
-            position: relative;
-            max-width: 1000px;
+        .power-profile {
+            max-width: 1050px;
             margin: 0 auto;
-            padding: 55px 25px 65px;
+            padding: 50px 24px 70px;
             text-align: center;
-            overflow: hidden;
-            background: transparent;
+            position: relative;
         }
 
-        .section-label {
+        .power-label {
             color: #ffe0f1;
-            letter-spacing: 4px;
             font-size: 12px;
             font-weight: 600;
-            margin: 20px 0 10px;
+            letter-spacing: 4px;
+            margin: 18px 0 10px;
         }
 
-        .profile h1 {
+        .power-profile h1 {
             color: #fff0f8;
             font-family: 'Cinzel', serif;
             font-size: clamp(2.8rem, 6vw, 4rem);
@@ -68,71 +66,70 @@
                 0 0 28px rgba(255, 20, 147, 0.4);
         }
 
-        .profile-subtitle {
+        .power-subtitle {
             color: #ffe0f1;
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.4rem;
             font-style: italic;
-            margin: 0 0 25px;
+            margin: 0 0 24px;
         }
 
         /* ========================================
            PORTRAIT
         ======================================== */
 
-        .profile-portrait {
-            margin: 0 auto 15px;
-        }
-
-        .profile-portrait img {
+        .power-portrait {
             width: 220px;
             height: 220px;
-            object-fit: cover;
-            border: 5px solid #ff80bd;
+            margin: 0 auto 18px;
+            padding: 5px;
+            border: 2px solid #ff80bd;
             border-radius: 50%;
+            background: rgba(75, 15, 55, 0.6);
             box-shadow:
                 0 0 15px rgba(255, 20, 147, 0.7),
                 0 0 35px rgba(255, 105, 180, 0.4);
+            overflow: hidden;
+        }
+
+        .power-portrait img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
         }
 
         /* ========================================
-           LINKS UNDER PORTRAIT
+           SOCIAL LINKS
         ======================================== */
 
-        .profile-links {
+        .power-links {
             display: flex;
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            gap: 14px;
-            margin: 20px auto 35px;
+            gap: 12px;
+            margin: 20px auto 32px;
         }
 
-        .profile-links a {
+        .power-links a {
             display: inline-block;
-            padding: 12px 23px;
-            border-radius: 9px;
+            padding: 12px 22px;
+            border-radius: 8px;
             border: 1px solid #ff9bd2;
-            background: linear-gradient(
-                135deg,
-                #c42c80,
-                #78205e
-            );
+            background: linear-gradient(135deg, #c42c80, #78205e);
             color: #fff0f8;
             text-decoration: none;
             font-family: 'Cinzel', serif;
             font-size: 12px;
             letter-spacing: 1px;
             box-shadow: 0 0 14px rgba(255, 20, 147, 0.3);
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
         }
 
-        .profile-links a:hover {
-            background: linear-gradient(
-                135deg,
-                #ff69b4,
-                #a82d78
-            );
+        .power-links a:hover {
+            background: linear-gradient(135deg, #ff69b4, #a82d78);
             box-shadow: 0 0 24px rgba(255, 105, 180, 0.7);
             transform: translateY(-3px);
         }
@@ -142,17 +139,22 @@
         ======================================== */
 
         .garage-banner {
-            max-width: 820px;
-            margin: 0 auto 30px;
-            padding: 22px;
+            max-width: 850px;
+            margin: 0 auto 28px;
+            padding: 23px;
             border: 1px solid rgba(255, 128, 189, 0.65);
             border-radius: 14px;
             background: rgba(75, 15, 55, 0.55);
-            text-align: center;
             color: #ffd6eb;
             letter-spacing: 3px;
             font-size: 13px;
             box-shadow: 0 0 22px rgba(255, 20, 147, 0.2);
+        }
+
+        .garage-banner-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: #fff0f8;
         }
 
         .garage-icons {
@@ -173,24 +175,26 @@
             transform: translateY(-5px) scale(1.15);
         }
 
+        .garage-tagline {
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
         /* ========================================
-           MAROON SECTION FRAMES
+           PROFILE CONTENT
         ======================================== */
 
-        .profile-content {
+        .power-content {
             display: grid;
-            gap: 22px;
-            max-width: 820px;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 850px;
             margin: 0 auto 30px;
-            padding: 0;
-            background: transparent;
-            border: none;
-            box-shadow: none;
             text-align: left;
         }
 
-        .profile-panel {
-            padding: 23px 26px;
+        .power-panel {
+            padding: 24px;
             background: rgba(75, 15, 43, 0.88);
             border: 1px solid #8f294f;
             border-radius: 14px;
@@ -199,16 +203,16 @@
                 inset 0 0 18px rgba(50, 5, 25, 0.3);
         }
 
-        .profile-panel h2 {
+        .power-panel h2 {
             color: #ffb6d9;
             font-family: 'Cinzel', serif;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             border-bottom: 1px solid rgba(192, 75, 112, 0.55);
             padding-bottom: 11px;
-            margin: 0 0 15px;
+            margin: 0 0 16px;
         }
 
-        .profile-panel p {
+        .power-panel p {
             color: #f8e6ef;
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.2rem;
@@ -216,36 +220,73 @@
             margin: 10px 0;
         }
 
+        .power-panel strong {
+            color: #ffb6d9;
+        }
+
+        /* ABOUT ME SPANS BOTH COLUMNS */
+
+        .power-about {
+            grid-column: 1 / -1;
+        }
+
+        /* LIKES */
+
+        .power-like {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 182, 217, 0.12);
+        }
+
+        .power-like:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .power-like-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .power-like p {
+            margin: 0;
+        }
+
+        /* GARAGE DETAIL */
+
+        .power-garage-note {
+            color: #ffd6eb;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            margin: 0 auto 28px;
+        }
+
         /* ========================================
-           BACK TO FAMILY BUTTON
+           BACK BUTTON
         ======================================== */
 
-        .profile .main-button {
+        .power-back {
             display: inline-block;
             margin: 8px auto 0;
             padding: 14px 28px;
             border-radius: 9px;
             border: 1px solid #ff9bd2;
-            background: linear-gradient(
-                135deg,
-                #c42c80,
-                #6d245f
-            );
+            background: linear-gradient(135deg, #c42c80, #6d245f);
             color: #fff0f8;
             text-decoration: none;
             font-family: 'Cinzel', serif;
             font-size: 13px;
             letter-spacing: 1px;
             box-shadow: 0 0 15px rgba(255, 20, 147, 0.35);
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
         }
 
-        .profile .main-button:hover {
-            background: linear-gradient(
-                135deg,
-                #ff69b4,
-                #8b2676
-            );
+        .power-back:hover {
+            background: linear-gradient(135deg, #ff69b4, #8b2676);
             box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
             transform: translateY(-3px);
         }
@@ -291,10 +332,10 @@
             box-shadow:
                 0 0 8px #ff1493,
                 0 0 16px #ff69b4;
-            animation: glowFloat 4s ease-out forwards;
+            animation: powerGlowFloat 4s ease-out forwards;
         }
 
-        @keyframes glowFloat {
+        @keyframes powerGlowFloat {
             from {
                 opacity: 0.9;
                 transform: translateY(0) scale(1);
@@ -307,25 +348,25 @@
         }
 
         /* ========================================
-           MOBILE LAYOUT
+           RESPONSIVE
         ======================================== */
 
-        @media (max-width: 600px) {
-            .profile {
-                padding: 40px 15px 50px;
+        @media (max-width: 650px) {
+            .power-profile {
+                padding: 40px 16px 55px;
             }
 
-            .profile-portrait img {
+            .power-portrait {
                 width: 175px;
                 height: 175px;
             }
 
-            .profile-links {
+            .power-links {
                 flex-direction: column;
                 padding: 0 12px;
             }
 
-            .profile-links a {
+            .power-links a {
                 width: 100%;
                 box-sizing: border-box;
             }
@@ -341,15 +382,23 @@
                 font-size: 25px;
             }
 
-            .profile-panel {
+            .power-content {
+                grid-template-columns: 1fr;
+            }
+
+            .power-about {
+                grid-column: auto;
+            }
+
+            .power-panel {
                 padding: 19px;
             }
 
-            .profile-panel h2 {
-                font-size: 1.15rem;
+            .power-panel h2 {
+                font-size: 1.1rem;
             }
 
-            .profile-panel p {
+            .power-panel p {
                 font-size: 1.1rem;
             }
         }
@@ -363,8 +412,8 @@
         @media (prefers-reduced-motion: reduce) {
             .garage-glow,
             .garage-icons span,
-            .profile-links a,
-            .main-button {
+            .power-links a,
+            .power-back {
                 animation: none;
                 transition: none;
             }
@@ -374,9 +423,7 @@
 
 <body>
 
-    <!-- ========================================
-         HEADER
-    ======================================== -->
+    <!-- HEADER -->
 
     <header>
         <nav class="navbar">
@@ -391,25 +438,27 @@
         </nav>
     </header>
 
+    <!-- POWER'S PROFILE -->
+
     <main>
 
-        <section class="profile">
+        <section class="power-profile">
 
-            <!-- PORTRAIT -->
-            <div class="profile-portrait">
+            <div class="power-portrait">
                 <img src="images/Power.png" alt="Power's portrait">
             </div>
 
-            <p class="section-label">MEMBER OF THE GILDED FAMILY</p>
+            <p class="power-label">MEMBER OF THE GILDED FAMILY</p>
 
             <h1>Power</h1>
 
-            <p class="profile-subtitle">
+            <p class="power-subtitle">
                 Pink paint, horsepower, and a wrench in hand.
             </p>
 
-            <!-- LINKS DIRECTLY UNDER PORTRAIT -->
-            <div class="profile-links">
+            <!-- LINKS UNDER PORTRAIT -->
+
+            <div class="power-links">
 
                 <a
                     href="https://www.facebook.com/profile.php?id=61594099917140"
@@ -428,9 +477,12 @@
             </div>
 
             <!-- GARAGE BANNER -->
+
             <div class="garage-banner">
 
-                ✦ WELCOME TO POWER'S GARAGE ✦
+                <div class="garage-banner-title">
+                    ✦ WELCOME TO POWER'S GARAGE ✦
+                </div>
 
                 <div class="garage-icons">
                     <span>🏎️</span>
@@ -440,15 +492,19 @@
                     <span>🛠️</span>
                 </div>
 
-                BUILT WITH HORSEPOWER & A LITTLE PINK ATTITUDE
+                <div class="garage-tagline">
+                    BUILT WITH HORSEPOWER & A LITTLE PINK ATTITUDE
+                </div>
 
             </div>
 
             <!-- PROFILE INFORMATION -->
-            <div class="profile-content">
+
+            <div class="power-content">
 
                 <!-- ABOUT ME -->
-                <section class="profile-panel">
+
+                <section class="power-panel power-about">
 
                     <h2>About Me</h2>
 
@@ -460,57 +516,76 @@
                 </section>
 
                 <!-- LIKES -->
-                <section class="profile-panel">
+
+                <section class="power-panel">
 
                     <h2>Likes</h2>
 
-                    <p>
-                        🏎️ <strong>Cars & Engines</strong> — Always ready to turn a wrench.
-                    </p>
+                    <div class="power-like">
+                        <span class="power-like-icon">🏎️</span>
+                        <p>
+                            <strong>Cars & Engines</strong><br>
+                            Always ready to turn a wrench.
+                        </p>
+                    </div>
 
-                    <p>
-                        🎣 <strong>Fishing</strong> — A little peace, quiet, and time by the water.
-                    </p>
+                    <div class="power-like">
+                        <span class="power-like-icon">🎣</span>
+                        <p>
+                            <strong>Fishing</strong><br>
+                            A little peace, quiet, and time by the water.
+                        </p>
+                    </div>
 
-                    <p>
-                        🍳 <strong>Cooking</strong> — Making something good in the kitchen.
-                    </p>
+                    <div class="power-like">
+                        <span class="power-like-icon">🍳</span>
+                        <p>
+                            <strong>Cooking</strong><br>
+                            Making something good in the kitchen.
+                        </p>
+                    </div>
 
-                    <p>
-                        💗 <strong>Pink</strong> — Because a garage can absolutely have style.
-                    </p>
+                    <div class="power-like">
+                        <span class="power-like-icon">💗</span>
+                        <p>
+                            <strong>Pink</strong><br>
+                            Because a garage can absolutely have style.
+                        </p>
+                    </div>
 
                 </section>
 
-                <!-- LINKS -->
-                <section class="profile-panel">
+                <!-- GARAGE STATUS -->
 
-                    <h2>Links</h2>
+                <section class="power-panel">
 
-                    <div class="profile-links">
+                    <h2>Garage Essentials</h2>
 
-                        <a
-                            href="https://www.facebook.com/profile.php?id=61594099917140"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Power's Small Engines
-                        </a>
+                    <p>
+                        🏁 <strong>Fuel:</strong> Horsepower
+                    </p>
 
-                        <a
-                            href="https://discord.gg/s6VnZcH7Fe"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Join Power's Discord
-                        </a>
+                    <p>
+                        🔧 <strong>Tools:</strong> Always within reach
+                    </p>
 
-                    </div>
+                    <p>
+                        💗 <strong>Garage Color:</strong> Pink, obviously
+                    </p>
+
+                    <p>
+                        🛠️ <strong>Current Status:</strong> Ready to get to work
+                    </p>
 
                 </section>
 
             </div>
 
-            <!-- BACK BUTTON -->
-            <a href="family.html" class="main-button">
+            <p class="power-garage-note">
+                "A little horsepower and a whole lot of pink."
+            </p>
+
+            <a href="family.html" class="power-back">
                 ← Back to the Family
             </a>
 
@@ -519,20 +594,20 @@
     </main>
 
     <!-- FOOTER -->
+
     <footer>
         <p>✦ The Gilded Family ✦</p>
         <p>Made with love, friendship, and a little magic.</p>
     </footer>
 
-    <!-- POWER'S MOUSE-FOLLOWING WRENCH -->
-    <div id="power-wrench">🔧</div>
+    <!-- MOUSE FOLLOWING WRENCH -->
+
+    <div id="power-wrench" aria-hidden="true">🔧</div>
 
     <script src="script.js"></script>
 
     <script>
-        // ========================================
         // POWER'S MOUSE-FOLLOWING WRENCH
-        // ========================================
 
         const powerWrench = document.getElementById("power-wrench");
 
@@ -543,9 +618,7 @@
             }
         });
 
-        // ========================================
         // PINK GARAGE SPARKLES
-        // ========================================
 
         setInterval(() => {
             const sparkle = document.createElement("div");
