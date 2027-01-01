@@ -1,167 +1,324 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Meet Oncer | The Gilded Family</title>
+    <title>Oncer | The Gilded Family</title>
+    <meta name="description" content="Meet Oncer, a member of The Gilded Family.">
 
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* =====================================
-           ONCER'S ENCHANTED TEAL THEME
-        ===================================== */
+        /* =========================================
+           ONCER — ENCHANTED MOONLIT THEME
+        ========================================= */
 
-        body {
+        :root {
+            --oncer-teal: #38b9b0;
+            --oncer-bright: #8cece3;
+            --oncer-light: #70e2d8;
+            --oncer-text: #d6eeee;
+            --oncer-muted: #a7d8d8;
+            --oncer-dark: #071b20;
+            --oncer-panel: #0c292f;
+        }
+
+        .oncer-page {
+            min-height: 100vh;
+            padding: 55px 24px 80px;
             background:
                 radial-gradient(circle at 15% 20%, rgba(26, 190, 177, 0.17), transparent 35%),
                 radial-gradient(circle at 85% 75%, rgba(49, 112, 151, 0.18), transparent 35%),
-                #071b20;
+                var(--oncer-dark);
         }
 
         .oncer-container {
-            position: relative;
-            max-width: 1000px;
-            margin: 60px auto;
-            padding: 50px 35px;
-               background: rgba(7, 27, 32, 0.45);
-            border: 1px solid rgba(56, 185, 176, 0.5);
-            border-radius: 18px;
-            box-shadow:
-                0 0 30px rgba(56, 185, 176, 0.18),
-                0 0 60px rgba(24, 105, 135, 0.12);
-            overflow: hidden;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
-        .oncer-container::before {
-            content: "✧ 🦋 ✦ 🦋 ✧";
-            display: block;
+        /* PAGE HEADING */
+
+        .oncer-heading {
             text-align: center;
-            font-size: 21px;
-            letter-spacing: 12px;
-            color: #70e2d8;
-            margin-bottom: 25px;
+            margin-bottom: 38px;
         }
 
-        .oncer-container .section-label {
-            color: #70e2d8;
+        .oncer-ornament {
+            color: var(--oncer-light);
+            font-size: 1.5rem;
+            letter-spacing: 12px;
+            margin-bottom: 16px;
+        }
+
+        .oncer-heading .section-label {
+            color: var(--oncer-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
             letter-spacing: 4px;
         }
 
-        .oncer-container h1 {
-            color: #8cece3;
+        .oncer-heading h1 {
+            color: var(--oncer-bright);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.7rem, 6vw, 4.5rem);
+            margin: 12px 0;
             text-shadow:
                 0 0 12px rgba(56, 185, 176, 0.45),
                 0 0 25px rgba(56, 185, 176, 0.2);
         }
 
-        .oncer-container h2 {
-            color: #76dcd4;
+        .oncer-heading .subtitle {
+            color: var(--oncer-muted);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
         }
 
-        .oncer-container h3 {
-            color: #8cece3;
+        /* MAIN TWO-COLUMN LAYOUT */
+
+        .oncer-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+            gap: 30px;
+            align-items: start;
         }
 
-        .oncer-container .profile-portrait img {
-            border: 4px solid #38b9b0;
+        /* LEFT SIDEBAR */
+
+        .oncer-sidebar {
+            background: linear-gradient(
+                145deg,
+                rgba(13, 57, 62, 0.96),
+                rgba(7, 27, 32, 0.98)
+            );
+            border: 1px solid rgba(56, 185, 176, 0.55);
+            border-radius: 18px;
+            padding: 26px;
+            text-align: center;
+            box-shadow:
+                0 0 25px rgba(56, 185, 176, 0.12),
+                0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .oncer-portrait {
+            width: 100%;
+            max-width: 255px;
+            aspect-ratio: 1 / 1;
+            padding: 7px;
+            margin: 0 auto 22px;
+            border: 2px solid var(--oncer-teal);
+            border-radius: 50%;
+            background: var(--oncer-dark);
             box-shadow:
                 0 0 20px rgba(56, 185, 176, 0.3),
                 0 0 35px rgba(56, 185, 176, 0.15);
         }
 
-        .oncer-container .member-role {
-            color: #a7d8d8;
+        .oncer-portrait img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
         }
 
-        .oncer-container .profile-divider {
-            color: #70e2d8;
-            font-size: 20px;
-            letter-spacing: 5px;
-            margin: 30px 0;
+        .oncer-sidebar h2 {
+            color: var(--oncer-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            margin: 0 0 7px;
         }
 
-        .oncer-container .profile-about {
-            margin-top: 30px;
-            padding: 30px;
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(56, 185, 176, 0.4);
-            border-radius: 14px;
+        .oncer-sidebar .member-role {
+            color: var(--oncer-muted);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin: 0;
         }
 
-        .oncer-container .profile-about p {
-            color: #d6eeee;
-            line-height: 2;
-            white-space: pre-line;
+        .oncer-joined {
+            color: var(--oncer-text);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            margin-top: 10px;
         }
 
-        .oncer-container .profile-socials {
-            margin-top: 35px;
-        }
-
-        .oncer-container .profile-socials a {
-            display: inline-block;
-            background: rgba(22, 107, 111, 0.35);
-            color: #a5f0e8;
-            border: 1px solid #38b9b0;
-            padding: 12px 20px;
-            margin: 7px;
-            border-radius: 25px;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .oncer-container .profile-socials a:hover {
-            background: #38b9b0;
-            color: #071b20;
-            box-shadow: 0 0 18px rgba(56, 185, 176, 0.5);
-        }
-
-        .oncer-container .secondary-button {
-            display: inline-block;
-            margin-top: 30px;
-            border: 1px solid #38b9b0;
-            color: #8cece3;
-        }
-
-        .oncer-container .secondary-button:hover {
-            background: #38b9b0;
-            color: #071b20;
-        }
-
-        /* MAGICAL DECORATIONS */
-
-        .oncer-decor {
-            text-align: center;
-            font-size: 27px;
-            letter-spacing: 12px;
-            margin: 25px 0;
-        }
-
-        .oncer-tagline {
-            text-align: center;
-            color: #70e2d8;
-            font-style: italic;
-            letter-spacing: 3px;
-            font-size: 13px;
-            margin-top: 35px;
-        }
-
-        .oncer-glow-divider {
-            width: 70%;
-            height: 2px;
-            margin: 30px auto;
+        .oncer-divider {
+            width: 75%;
+            height: 1px;
+            margin: 22px auto;
             background: linear-gradient(
                 90deg,
                 transparent,
-                #38b9b0,
-                #b7f4ec,
-                #38b9b0,
+                var(--oncer-teal),
+                var(--oncer-bright),
+                var(--oncer-teal),
                 transparent
             );
+        }
+
+        /* SOCIAL LINKS */
+
+        .oncer-links-title {
+            color: var(--oncer-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .oncer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .oncer-links a {
+            display: block;
+            padding: 12px 15px;
+            color: #a5f0e8;
+            background: rgba(22, 107, 111, 0.25);
+            border: 1px solid rgba(56, 185, 176, 0.65);
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.25s ease;
+        }
+
+        .oncer-links a:hover {
+            color: var(--oncer-dark);
+            background: var(--oncer-teal);
+            box-shadow: 0 0 18px rgba(56, 185, 176, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* RIGHT CONTENT */
+
+        .oncer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .oncer-panel {
+            padding: 28px;
+            background: linear-gradient(
+                145deg,
+                rgba(12, 41, 47, 0.97),
+                rgba(7, 27, 32, 0.95)
+            );
+            border: 1px solid rgba(56, 185, 176, 0.4);
+            border-radius: 15px;
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25),
+                0 0 18px rgba(56, 185, 176, 0.06);
+        }
+
+        .oncer-panel h2 {
+            color: var(--oncer-light);
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            margin: 0 0 18px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid rgba(56, 185, 176, 0.35);
+        }
+
+        .oncer-panel p {
+            color: var(--oncer-text);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.18rem;
+            line-height: 1.85;
+            margin: 0;
+            white-space: normal;
+        }
+
+        .oncer-panel p + p {
+            margin-top: 17px;
+        }
+
+        /* PROFILE DETAILS */
+
+        .oncer-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .oncer-detail {
+            padding: 16px;
+            background: rgba(56, 185, 176, 0.07);
+            border: 1px solid rgba(56, 185, 176, 0.25);
+            border-radius: 10px;
+        }
+
+        .oncer-detail h3 {
+            color: var(--oncer-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            margin: 0 0 7px;
+        }
+
+        .oncer-detail p {
+            color: var(--oncer-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* DECORATIVE TAGLINE */
+
+        .oncer-tagline {
+            text-align: center;
+            color: var(--oncer-light);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            letter-spacing: 2px;
+            padding: 18px 10px;
+        }
+
+        /* BACK BUTTON */
+
+        .oncer-back {
+            display: flex;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .oncer-back a {
+            display: inline-block;
+            padding: 13px 26px;
+            color: var(--oncer-bright);
+            background: rgba(22, 107, 111, 0.2);
+            border: 1px solid var(--oncer-teal);
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            transition: 0.25s ease;
+        }
+
+        .oncer-back a:hover {
+            color: var(--oncer-dark);
+            background: var(--oncer-teal);
+            box-shadow: 0 0 18px rgba(56, 185, 176, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* CRESCENT MOON FOLLOWER */
+
+        #oncer-moon {
+            position: fixed;
+            top: 0;
+            left: 0;
+            font-size: 36px;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: left 0.15s ease-out, top 0.15s ease-out;
+            filter: drop-shadow(0 0 10px rgba(80, 224, 210, 0.9));
         }
 
         /* FLOATING BUTTERFLIES */
@@ -170,11 +327,11 @@
             position: fixed;
             pointer-events: none;
             z-index: 2;
-            animation: butterflyFloat 6s ease-in-out forwards;
+            animation: oncerButterflyFloat 6s ease-in-out forwards;
             filter: drop-shadow(0 0 7px rgba(80, 224, 210, 0.8));
         }
 
-        @keyframes butterflyFloat {
+        @keyframes oncerButterflyFloat {
             0% {
                 opacity: 0;
                 transform: translateY(20px) rotate(-15deg) scale(0.5);
@@ -194,134 +351,243 @@
             }
         }
 
-        /* MOON FOLLOWER */
+        /* RESPONSIVE */
 
-        #oncer-moon {
-            position: fixed;
-            top: 0;
-            left: 0;
-            font-size: 36px;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: left 0.15s ease-out, top 0.15s ease-out;
-            filter: drop-shadow(0 0 10px rgba(80, 224, 210, 0.9));
-        }
-
-        @media (max-width: 600px) {
-            .oncer-container {
-                margin: 25px 12px;
-                padding: 30px 18px;
+        @media (max-width: 760px) {
+            .oncer-page {
+                padding: 40px 16px 60px;
             }
 
-            .oncer-container .profile-about {
-                padding: 20px;
+            .oncer-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .oncer-sidebar {
+                width: 100%;
+                max-width: 430px;
+                margin: 0 auto;
+            }
+
+            .oncer-panel {
+                padding: 22px;
             }
         }
 
+        @media (max-width: 480px) {
+            .oncer-details {
+                grid-template-columns: 1fr;
+            }
+
+            .oncer-heading .subtitle {
+                font-size: 1.15rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .oncer-links a,
+            .oncer-back a,
+            #oncer-moon {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
 <body>
 
     <!-- NAVIGATION -->
+
     <header>
         <nav class="navbar">
-
             <div class="logo">✦ The Gilded Family</div>
 
-           <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="family.html">Meet the Family</a></li>
-            <li><a href="community.html">Community Hall</a></li>
-            <li><a href="events.html">Events</a></li>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="family.html">Meet the Family</a></li>
+                <li><a href="community.html">Community Hall</a></li>
+                <li><a href="events.html">Events</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- ONCER PROFILE -->
-    <main class="profile-page">
+    <main class="oncer-page">
 
-        <section class="profile-container oncer-container">
+        <div class="oncer-container">
 
-            <div class="oncer-decor">🌙 🦋 ✧ 🐺 🦋</div>
+            <!-- PAGE HEADING -->
 
-            <p class="section-label">
-                A MEMBER OF THE GILDED FAMILY
-            </p>
+            <div class="oncer-heading">
 
-            <h1>Meet Oncer!</h1>
+                <div class="oncer-ornament">
+                    🌙 ✧ 🦋 ✧ 🌙
+                </div>
 
-            <div class="profile-portrait">
-                <img src="images/oncer.png" alt="Oncer's character portrait">
-            </div>
+                <p class="section-label">
+                    A MEMBER OF THE GILDED FAMILY
+                </p>
 
-            <h2>Joined the family in 2025</h2>
+                <h1>Meet Oncer!</h1>
 
-            <p class="member-role">Family Member</p>
-
-            <div class="profile-divider">✦ Wolf of the Moonlit Forest ✦</div>
-
-            <div class="oncer-decor">📚 ✧ 🦋 ✧ 🕯️</div>
-
-            <div class="profile-about">
-
-                <h3>📖 About Me</h3>
-
-                <p>
-Hey there! I'm Oncer! My name is inspired by the show *Once Upon a Time*, and I'm a pretty chill person who loves hanging out, chatting, and getting into the most random conversations imaginable!
-
-I'm a crafty soul who enjoys crafting, gaming, and curling up with a good book (especially a spicy romance or two 😄). Whether I'm exploring a new game, working on a creative project, or getting lost in a story, there's always something keeping me entertained.
-
-My friends mean the world to me. To me, they're more like family, and I care deeply about every single one of them. You'll usually find me hanging out in chat, catching up with everyone, seeing what's going on, and always excited to make new friends to game and spend time with.
-
-And if you ever need someone to talk to, vent to, or just share your random thoughts with, I'm always happy to lend an open ear.
-
-So come say hello, pull up a chair, and let's chat. There's always room for one more friend in my little corner of the family! 💚
+                <p class="subtitle">
+                    Wolf of the Moonlit Forest
                 </p>
 
             </div>
 
-            <div class="oncer-glow-divider"></div>
+            <div class="oncer-layout">
 
-            <div class="oncer-decor">🐺 🌙 📚 🦋</div>
+                <!-- PORTRAIT AND SOCIAL LINKS -->
 
-            <div class="profile-socials">
+                <aside class="oncer-sidebar">
 
-                <h3>✨ Find Me Around the Realm</h3>
+                    <div class="oncer-portrait">
+                        <img
+                            src="images/oncer.png"
+                            alt="Oncer's character portrait">
+                    </div>
 
-                <a href="https://discord.gg/WTTWDQssKp"
-                    class="main-button"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Oncer's Discord
-                </a>
+                    <h2>Oncer</h2>
 
-                <a href="https://oncercreations.com/"
-                    class="main-button"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Oncer's Website
-                </a>
+                    <p class="member-role">
+                        FAMILY MEMBER
+                    </p>
 
-                <a href="https://www.twitch.tv/oncer2226"
-                    class="main-button"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Oncer's Twitch
-                </a>
+                    <p class="oncer-joined">
+                        Joined the family in 2025
+                    </p>
+
+                    <div class="oncer-divider"></div>
+
+                    <h3 class="oncer-links-title">
+                        ✧ Find Me Around the Realm ✧
+                    </h3>
+
+                    <div class="oncer-links">
+
+                        <a
+                            href="https://discord.gg/WTTWDQssKp"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Discord
+                        </a>
+
+                        <a
+                            href="https://oncercreations.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Oncer's Website
+                        </a>
+
+                        <a
+                            href="https://www.twitch.tv/oncer2226"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Oncer's Twitch
+                        </a>
+
+                    </div>
+
+                    <div class="oncer-divider"></div>
+
+                    <div class="oncer-tagline">
+                        🌙 A little moonlight, a little magic. 🌙
+                    </div>
+
+                </aside>
+
+                <!-- ABOUT AND PROFILE CONTENT -->
+
+                <div class="oncer-content">
+
+                    <section class="oncer-panel">
+
+                        <h2>📖 About Me</h2>
+
+                        <p>
+                            Hey there! I'm Oncer! My name is inspired by the show
+                            Once Upon a Time, and I'm a pretty chill person who
+                            loves hanging out, chatting, and getting into the most
+                            random conversations imaginable!
+                        </p>
+
+                        <p>
+                            I'm a crafty soul who enjoys crafting, gaming, and
+                            curling up with a good book (especially a spicy romance
+                            or two 😄). Whether I'm exploring a new game, working
+                            on a creative project, or getting lost in a story,
+                            there's always something keeping me entertained.
+                        </p>
+
+                        <p>
+                            My friends mean the world to me. To me, they're more
+                            like family, and I care deeply about every single one
+                            of them. You'll usually find me hanging out in chat,
+                            catching up with everyone, seeing what's going on,
+                            and always excited to make new friends to game and
+                            spend time with.
+                        </p>
+
+                        <p>
+                            And if you ever need someone to talk to, vent to,
+                            or just share your random thoughts with, I'm always
+                            happy to lend an open ear.
+                        </p>
+
+                        <p>
+                            So come say hello, pull up a chair, and let's chat.
+                            There's always room for one more friend in my little
+                            corner of the family! 💚
+                        </p>
+
+                    </section>
+
+                    <!-- INTERESTS -->
+
+                    <section class="oncer-panel">
+
+                        <h2>✧ A Few of My Favorite Things ✧</h2>
+
+                        <div class="oncer-details">
+
+                            <div class="oncer-detail">
+                                <h3>Crafting</h3>
+                                <p>Creating things and exploring creative projects.</p>
+                            </div>
+
+                            <div class="oncer-detail">
+                                <h3>Gaming</h3>
+                                <p>Exploring new games and spending time with friends.</p>
+                            </div>
+
+                            <div class="oncer-detail">
+                                <h3>Reading</h3>
+                                <p>Getting lost in a good book, especially romance.</p>
+                            </div>
+
+                            <div class="oncer-detail">
+                                <h3>Friendship</h3>
+                                <p>Chatting, connecting, and being there for the people she cares about.</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <div class="oncer-tagline">
+                        ✦ LOST BETWEEN THE PAGES AND THE STARS ✦
+                    </div>
+
+                </div>
 
             </div>
 
-            <div class="oncer-tagline">
-                ✦ LOST BETWEEN THE PAGES AND THE STARS ✦
+            <div class="oncer-back">
+                <a href="family.html">
+                    ← Back to Meet the Family
+                </a>
             </div>
 
-            <a href="family.html" class="secondary-button">
-                ← Back to Meet the Family
-            </a>
-
-        </section>
+        </div>
 
     </main>
 
@@ -331,10 +597,10 @@ So come say hello, pull up a chair, and let's chat. There's always room for one 
     </footer>
 
     <!-- ONCER'S MOUSE-FOLLOWING CRESCENT MOON -->
-    <div id="oncer-moon">🌙</div>
+
+    <div id="oncer-moon" aria-hidden="true">🌙</div>
 
     <script>
-
         // CRESCENT MOON FOLLOWER
 
         const oncerMoon = document.getElementById("oncer-moon");
@@ -368,7 +634,6 @@ So come say hello, pull up a chair, and let's chat. There's always room for one 
             }, 6000);
 
         }, 1200);
-
     </script>
 
     <script src="script.js"></script>
